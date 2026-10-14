@@ -20,8 +20,8 @@
 #include <string>
 #include <system_error>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -87,7 +87,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Directory",
     "std::filesystem paths, create_directories, iterating and removing") {
   run();

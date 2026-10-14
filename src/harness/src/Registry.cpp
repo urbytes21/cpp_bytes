@@ -1,4 +1,4 @@
-#include "lab/Registry.h"
+#include "harness/Registry.h"
 
 #include <algorithm>
 #include <cctype>
@@ -10,7 +10,7 @@
 #define CPPBYTES_SOURCE_DIR ""
 #endif
 
-namespace lab {
+namespace harness {
 namespace {
 
 std::string toLower(std::string_view text) {
@@ -174,4 +174,4 @@ std::vector<const Example*> Registry::match(std::string_view filter) const {
   return matches;
 }
 
-}  // namespace lab
+}  // namespace harness

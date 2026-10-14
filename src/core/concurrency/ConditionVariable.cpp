@@ -25,8 +25,8 @@
 #include <thread>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -150,7 +150,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("ConditionVariable",
+HARNESS_EXAMPLE("ConditionVariable",
             "wait/notify handshake and a blocking producer/consumer queue") {
   handshake::run();
   producer_consumer::run();

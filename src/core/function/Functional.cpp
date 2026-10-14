@@ -18,8 +18,8 @@
 #include <map>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -118,7 +118,7 @@ void callbackRegistry() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Functional",
     "std::function, function objects, std::bind, std::invoke, callbacks") {
   holdingCallables();

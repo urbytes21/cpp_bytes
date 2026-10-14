@@ -2,7 +2,7 @@
 
 #include "state/Device.hpp"
 #include "state/DeviceStateFactory.hpp"
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace dp::state {
 

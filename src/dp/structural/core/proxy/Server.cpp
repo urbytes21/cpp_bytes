@@ -1,6 +1,6 @@
 #include "Server.hpp"
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace dp::proxy {
 

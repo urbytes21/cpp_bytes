@@ -18,8 +18,8 @@
 #include <iomanip>
 #include <limits>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -112,7 +112,7 @@ void voidAndNullptr() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Fundamental",
     "bool, character, integer and floating-point types, sizes and limits") {
   booleans();

@@ -13,10 +13,10 @@
 #include <map>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("Map", "std::map: insert, update, lookup, sorted traversal, erase") {
+HARNESS_EXAMPLE("Map", "std::map: insert, update, lookup, sorted traversal, erase") {
   std::map<std::string, int> inventory{{"banana", 2}, {"apple", 5}};
 
   LOG_SECTION("Insert");

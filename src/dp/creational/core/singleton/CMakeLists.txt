@@ -6,7 +6,7 @@ add_library(dp_singleton
 add_library(dp::singleton ALIAS dp_singleton)
 
 target_link_libraries(dp_singleton
-	PRIVATE cppbytes::lab
+	PRIVATE cppbytes::harness
 )
 
 target_include_directories(dp_singleton

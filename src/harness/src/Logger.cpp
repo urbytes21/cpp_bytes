@@ -1,4 +1,4 @@
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 #include <unistd.h>  // isatty
 
@@ -8,7 +8,7 @@
 #include <iostream>
 #include <string>
 
-namespace lab {
+namespace harness {
 namespace {
 
 #ifdef NDEBUG
@@ -111,4 +111,4 @@ void Logger::write(std::string_view message, const std::source_location& loc,
   std::cout << color(kGreen) << message << color(kReset) << '\n';
 }
 
-}  // namespace lab
+}  // namespace harness

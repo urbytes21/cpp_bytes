@@ -20,7 +20,7 @@ add_library(dp_adapter
 add_library(dp::adapter ALIAS dp_adapter)
 
 target_link_libraries(dp_adapter
-	PRIVATE cppbytes::lab
+	PRIVATE cppbytes::harness
 )
 
 target_include_directories(dp_adapter

@@ -5,7 +5,7 @@ configure_file(
     @ONLY
 )
 
-add_subdirectory(lab)
+add_subdirectory(harness)
 # add_subdirectory(core)        # C++ language and standard library
 add_subdirectory(dp)          # design patterns
 # add_subdirectory(socket)      # POSIX TCP sockets
@@ -20,7 +20,7 @@ add_executable(scratch_debug EXCLUDE_FROM_ALL debug.cpp)
 # to let its static initialization executes
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
-        cppbytes::lab
+        cppbytes::harness
         # cppbytes::core
         "$<LINK_LIBRARY:WHOLE_ARCHIVE,cppbytes::dp>"
         "$<LINK_LIBRARY:WHOLE_ARCHIVE,cppbytes::solid>"

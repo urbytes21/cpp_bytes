@@ -12,10 +12,10 @@
 #include <algorithm>
 #include <set>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("Set", "std::set: unique keys, insert, lookup, sorted traversal, erase") {
+HARNESS_EXAMPLE("Set", "std::set: unique keys, insert, lookup, sorted traversal, erase") {
   std::set<int> values{3, 1, 2, 2};  // duplicate 2 is ignored
 
   LOG_SECTION("Insert");

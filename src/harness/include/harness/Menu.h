@@ -4,6 +4,6 @@
 
 #include "Registry.h"
 
-namespace lab {
+namespace harness {
 void runMenu(const Registry& registry, std::istream& in, std::ostream& out);
-}  // namespace lab
+}  // namespace harness

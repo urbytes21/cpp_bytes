@@ -28,8 +28,8 @@
 #include <cxxabi.h>
 #endif
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -149,7 +149,7 @@ void concepts() {
 
 }  // namespace
 
-LAB_EXAMPLE("TypeTraits",
+HARNESS_EXAMPLE("TypeTraits",
             "type traits, detection idiom, enable_if and C++20 concepts") {
   standardTraits();
   sfinae();

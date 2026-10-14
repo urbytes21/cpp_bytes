@@ -8,7 +8,7 @@
 # the end of the Checks list, although they stay valuable in production code
 # (note: the Checks list is a YAML folded scalar, so it cannot hold comments):
 #
-#   -misc-use-anonymous-namespace                 LAB_EXAMPLE declares a static function
+#   -misc-use-anonymous-namespace                 HARNESS_EXAMPLE declares a static function
 #   -readability-convert-member-functions-to-static
 #   -performance-unnecessary-copy-initialization  copies are made on purpose
 #   -performance-unnecessary-value-param          pass-by-value is demonstrated
@@ -154,7 +154,7 @@ Checks: >
 # Turn all the warnings from the checks above into errors.
 WarningsAsErrors: "*"
 
-HeaderFilterRegex: "(include/lab|src|tests)/.*\\.h$"
+HeaderFilterRegex: "(src/harness/include/harness|src|tests)/.*\\.h$"
 
 CheckOptions:
   - { key: readability-identifier-naming.NamespaceCase,          value: lower_case }

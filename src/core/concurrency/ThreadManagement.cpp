@@ -19,8 +19,8 @@
 #include <stop_token>
 #include <thread>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -148,7 +148,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("ThreadManagement",
+HARNESS_EXAMPLE("ThreadManagement",
             "join, detach, joinable, RAII thread guards and std::jthread") {
   join::run();
   detach::run();

@@ -1,4 +1,4 @@
-#include "lab/CommandLine.h"
+#include "harness/CommandLine.h"
 
 #include <gtest/gtest.h>
 
@@ -7,22 +7,22 @@
 
 namespace {
 
-lab::ParseResult parse(std::vector<std::string_view> args) {
-  return lab::parseCommandLine(args);
+harness::ParseResult parse(std::vector<std::string_view> args) {
+  return harness::parseCommandLine(args);
 }
 
 TEST(CommandLineTest, NoArgumentsStartsTheMenu) {
-  const lab::ParseResult result = parse({});
+  const harness::ParseResult result = parse({});
   ASSERT_TRUE(result.value.has_value()) << result.error;
-  EXPECT_EQ(result.value->command, lab::Command::kMenu);
+  EXPECT_EQ(result.value->command, harness::Command::kMenu);
   EXPECT_FALSE(result.value->plain);
-  EXPECT_EQ(result.value->mode, lab::AppMode::kDev);
+  EXPECT_EQ(result.value->mode, harness::AppMode::kDev);
 }
 
 TEST(CommandLineTest, ListAcceptsAnOptionalFilter) {
   auto without_filter = parse({"--list"});
   ASSERT_TRUE(without_filter.value.has_value());
-  EXPECT_EQ(without_filter.value->command, lab::Command::kList);
+  EXPECT_EQ(without_filter.value->command, harness::Command::kList);
   EXPECT_TRUE(without_filter.value->argument.empty());
 
   auto with_filter = parse({"-l", "pointer"});
@@ -33,7 +33,7 @@ TEST(CommandLineTest, ListAcceptsAnOptionalFilter) {
 TEST(CommandLineTest, RunRequiresAnId) {
   auto result = parse({"--run", "core/smart_pointer/Weak"});
   ASSERT_TRUE(result.value.has_value());
-  EXPECT_EQ(result.value->command, lab::Command::kRun);
+  EXPECT_EQ(result.value->command, harness::Command::kRun);
   EXPECT_EQ(result.value->argument, "core/smart_pointer/Weak");
 
   EXPECT_FALSE(parse({"--run"}).value.has_value());
@@ -45,20 +45,20 @@ TEST(CommandLineTest, SupportsEqualsSyntax) {
   auto result = parse({"--run=dp/Proxy", "--mode=prod"});
   ASSERT_TRUE(result.value.has_value()) << result.error;
   EXPECT_EQ(result.value->argument, "dp/Proxy");
-  EXPECT_EQ(result.value->mode, lab::AppMode::kProd);
+  EXPECT_EQ(result.value->mode, harness::AppMode::kProd);
 }
 
 TEST(CommandLineTest, OptionsCanBeCombinedWithACommand) {
   auto result = parse({"--plain", "--run-all", "dp", "--mode", "UAT"});
   ASSERT_TRUE(result.value.has_value()) << result.error;
-  EXPECT_EQ(result.value->command, lab::Command::kRunAll);
+  EXPECT_EQ(result.value->command, harness::Command::kRunAll);
   EXPECT_EQ(result.value->argument, "dp");
   EXPECT_TRUE(result.value->plain);
-  EXPECT_EQ(result.value->mode, lab::AppMode::kUat);
+  EXPECT_EQ(result.value->mode, harness::AppMode::kUat);
 }
 
 TEST(CommandLineTest, RejectsTwoCommands) {
-  const lab::ParseResult result = parse({"--list", "--run-all"});
+  const harness::ParseResult result = parse({"--list", "--run-all"});
   EXPECT_FALSE(result.value.has_value());
   EXPECT_NE(result.error.find("only one of"), std::string::npos);
 }
@@ -72,20 +72,20 @@ TEST(CommandLineTest, RejectsUnknownOptionsAndInvalidModes) {
 TEST(CommandLineTest, LegacySingleDashModeStillWorks) {
   auto result = parse({"-mode", "Prod"});
   ASSERT_TRUE(result.value.has_value());
-  EXPECT_EQ(result.value->mode, lab::AppMode::kProd);
+  EXPECT_EQ(result.value->mode, harness::AppMode::kProd);
 }
 
 TEST(AppModeTest, RoundTripsThroughStrings) {
-  for (const lab::AppMode mode :
-       {lab::AppMode::kDev, lab::AppMode::kUat, lab::AppMode::kProd}) {
-    const auto parsed = lab::parseAppMode(lab::toString(mode));
+  for (const harness::AppMode mode :
+       {harness::AppMode::kDev, harness::AppMode::kUat, harness::AppMode::kProd}) {
+    const auto parsed = harness::parseAppMode(harness::toString(mode));
     ASSERT_TRUE(parsed.has_value());
     EXPECT_EQ(*parsed, mode);
   }
 }
 
 TEST(UsageTest, MentionsEveryCommand) {
-  const std::string text = lab::usage("cpp_bytes");
+  const std::string text = harness::usage("cpp_bytes");
   for (const char* option : {"--list", "--run", "--run-all", "--list-ids",
                              "--plain", "--mode", "--version", "--help"}) {
     EXPECT_NE(text.find(option), std::string::npos) << option;

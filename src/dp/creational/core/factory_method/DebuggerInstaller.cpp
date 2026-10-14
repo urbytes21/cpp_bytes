@@ -1,6 +1,6 @@
 #include "factory_method/DebuggerInstaller.hpp"
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace dp::factory_method {
 

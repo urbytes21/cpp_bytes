@@ -21,8 +21,8 @@
 #include <cstdlib>
 #include <cstring>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -153,7 +153,7 @@ void convert() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "CString",
     "C strings: strlen vs sizeof, copy, concatenate, compare, strtok, strtod") {
   create();

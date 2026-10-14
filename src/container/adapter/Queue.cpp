@@ -11,10 +11,10 @@
 #include <ios>
 #include <queue>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("Queue", "std::queue: insert, access, pop, traverse") {
+HARNESS_EXAMPLE("Queue", "std::queue: insert, access, pop, traverse") {
   std::queue<int> values;
 
   auto traversal = [](const std::queue<int>& queue) {

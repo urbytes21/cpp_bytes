@@ -14,8 +14,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -91,7 +91,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("ClassMemberAccessOperator",
+HARNESS_EXAMPLE("ClassMemberAccessOperator",
             "operator-> and operator* for smart pointers and proxies") {
   run();
 }

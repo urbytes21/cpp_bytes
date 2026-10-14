@@ -9,7 +9,7 @@
 //   Codes combine with ';', e.g. "\033[1;31m" is bold red.
 //
 // Only terminals understand these codes. When output goes to a file or a pipe
-// (check with isatty) or NO_COLOR is set, print plain text - lab::Logger does.
+// (check with isatty) or NO_COLOR is set, print plain text - harness::Logger does.
 //
 // Reference: https://en.wikipedia.org/wiki/ANSI_escape_code
 // -----------------------------------------------------------------------------
@@ -19,8 +19,8 @@
 #include <string>
 #include <string_view>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -87,7 +87,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("TerminalColor",
+HARNESS_EXAMPLE("TerminalColor",
             "ANSI escape codes: colors, backgrounds and text effects") {
   run();
 }

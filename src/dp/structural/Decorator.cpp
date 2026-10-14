@@ -5,8 +5,8 @@
 #include "decorator/Notifier.hpp"
 #include "decorator/NotifierFactory.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::decorator;
 
@@ -73,7 +73,7 @@ void with_decorator() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Decorator",
     "stack wrappers at run time instead of subclassing every combination") {
   problem::run();

@@ -34,7 +34,7 @@ set(DOXYGEN_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/docs")
 set(DOXYGEN_INPUT
     "\"${PROJECT_SOURCE_DIR}/README.md\" \\
                          \"${PROJECT_SOURCE_DIR}/docs\" \\
-                         \"${PROJECT_SOURCE_DIR}/include\" \\
+                         \"${PROJECT_SOURCE_DIR}/src/harness/include\" \\
                          \"${PROJECT_SOURCE_DIR}/src\" \\
                          \"${PROJECT_SOURCE_DIR}/tests\"")
 

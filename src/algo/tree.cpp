@@ -2,8 +2,8 @@
 #include <queue>
 #include <sstream>
 #include <stack>
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 struct TreeNode {
@@ -145,7 +145,7 @@ void clean_bst(TreeNode* node) {
 
 }  // namespace
 
-LAB_EXAMPLE("Tree", "") {
+HARNESS_EXAMPLE("Tree", "") {
   LOG_SECTION("DST - Tree");
 
   /**

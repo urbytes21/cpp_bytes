@@ -6,12 +6,12 @@
 #include "command/Editor.hpp"
 #include "command/TextDocument.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::command;
 
-LAB_EXAMPLE("Command",
+HARNESS_EXAMPLE("Command",
             "requests as objects: execute, undo history and macro commands") {
   TextDocument document;
   Editor editor{document};

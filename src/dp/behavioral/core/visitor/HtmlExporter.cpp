@@ -1,6 +1,6 @@
 #include "HtmlExporter.hpp"
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace dp::visitor {
 

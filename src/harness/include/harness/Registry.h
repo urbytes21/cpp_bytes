@@ -4,7 +4,7 @@
 #include <string_view>
 #include <vector>
 
-namespace lab {
+namespace harness {
 
 /// @brief Optional flags for an example
 enum ExampleFlags : unsigned {
@@ -70,4 +70,4 @@ std::string relativeSourcePath(std::string_view file,
 std::string groupFromSourcePath(std::string_view relative_path);
 
 }  // namespace detail
-}  // namespace lab
+}  // namespace harness

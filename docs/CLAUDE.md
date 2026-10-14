@@ -32,32 +32,32 @@ Tests: `-L unit` are the GoogleTest tests in `tests/`, `-L example` are auto-gen
 that run every non-interactive example once (`example:<id>`). Both must stay green, also in a
 sanitizer build.
 
-## Architecture: the lab framework
+## Architecture: the example harness
 
-`include/lab/` + `src/lab/` are a small framework; everything else is examples.
+`src/harness/include/harness/` + `src/harness/src/` are a small framework; everything else is examples.
 
-- `LAB_EXAMPLE("Name", "description" [, lab::kInteractive]) { ... }` (lab/Example.h) declares a
-  file-local function and registers it in `lab::Registry` from a static initializer.
+- `HARNESS_EXAMPLE("Name", "description" [, harness::kInteractive]) { ... }` (harness/Example.h) declares a
+  file-local function and registers it in `harness::Registry` from a static initializer.
 - The **menu group comes from the file path**: `src/core/smart_pointer/Weak.cpp` becomes the id
   `core/smart_pointer/Weak`. `CPPBYTES_SOURCE_DIR` (a compile definition) turns `__FILE__` into a
   repository-relative path.
-- `lab::Registry` keeps examples sorted, rejects duplicate ids and invalid names; `main.cpp`
+- `harness::Registry` keeps examples sorted, rejects duplicate ids and invalid names; `main.cpp`
   reports registry errors and exits non-zero.
-- `lab::runMenu` (Menu.cpp) builds a folder tree from the ids: numbers navigate, `0` goes back,
-  text searches, `q` quits. `lab::runExample` / `lab::runAll` (Runner.cpp) print the banner, catch
+- `harness::runMenu` (Menu.cpp) builds a folder tree from the ids: numbers navigate, `0` goes back,
+  text searches, `q` quits. `harness::runExample` / `harness::runAll` (Runner.cpp) print the banner, catch
   exceptions and restore `std::cout` formatting.
 - Logging: `LOG("text")`, `LOG_S("x = " << x)`, `LOG_FUNC()` (current function signature),
   `LOG_SECTION("Title")`. Debug builds prefix `[time][file:line][function]`; Release and `--plain`
   print the bare message.
-- `lab/version.h` is generated from `include/lab/version.h.in`.
+- `version.hpp` is generated in the build's `generated/` directory from `src/version.h.in`.
 
 ## Drafts
 
-`LAB_EXAMPLE(name, description, lab::kDraft)` marks a scaffold: the header comment lists what the
+`HARNESS_EXAMPLE(name, description, harness::kDraft)` marks a scaffold: the header comment lists what the
 example should teach, `outline()` prints that list, and the menu shows `[draft]`. They still build
 and run as ctest smoke tests. `docs/cpp-standards-coverage.md` is the audit of C++11 - C++23
 against the lab and tracks every open draft; update it (and the folder README) when a draft is
-finished and `lab::kDraft` is removed.
+finished and `harness::kDraft` is removed.
 
 ## Adding an example
 
@@ -80,18 +80,18 @@ House rules for example code (see also `docs/adding-examples.md`):
 - Write files only under `std::filesystem::temp_directory_path()` and delete them; restore global
   state (e.g. `std::set_terminate`).
 - Keep examples fast and non-interactive; mark the ones that need a user or a peer with
-  `lab::kInteractive`.
+  `harness::kInteractive`.
 
 ## Static analysis and formatting
 
 ```bash
 cppcheck --enable=warning,style,performance,portability --inconclusive --inline-suppr --quiet \
-  --error-exitcode=1 -I include --suppressions-list=.cppcheck-suppressions ./src ./include
+  --error-exitcode=1 -I src/harness/include --suppressions-list=.cppcheck-suppressions ./src
 git ls-files '*.cpp' '*.h' | xargs clang-format -i
 clang-tidy -p build $(git ls-files 'src/*.cpp')     # configured by .clang-tidy, not enforced in CI
 ```
 
-- `-I include` is required, otherwise cppcheck cannot expand `LAB_EXAMPLE` and reports syntax
+- `-I src/harness/include` is required, otherwise cppcheck cannot expand `HARNESS_EXAMPLE` and reports syntax
   errors. Intentional findings (teaching demos) are listed in `.cppcheck-suppressions`; note that a
   line containing only `#` breaks that file.
 - `.clang-format` is Google-based with `Standard: c++20`. Do not set it back to `c++11`: the
@@ -109,7 +109,7 @@ clang-tidy -p build $(git ls-files 'src/*.cpp')     # configured by .clang-tidy,
 `CPPBYTES_DOCS_WARNINGS_AS_ERRORS=ON` (used in CI) turns Doxygen warnings into failures, so keep
 `build/docs/doxygen-warnings.log` empty. Doxygen parses the Markdown too: a fenced code block needs
 a blank line before it, and a bare `<header>` in prose is read as an HTML tag - write `` `<random>` ``.
-Public headers in `include/lab/` are documented with `///`; examples keep plain `//` comments and
+Public headers in `src/harness/include/harness/` are documented with `///`; examples keep plain `//` comments and
 are read through the source browser.
 
 ## CI

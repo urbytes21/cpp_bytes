@@ -2,7 +2,7 @@
 // (this "translation unit"). Another file may even define entities with the
 // same names without any conflict.
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace internal {
 namespace {

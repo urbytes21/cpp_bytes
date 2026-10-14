@@ -4,12 +4,12 @@
 
 #include "singleton/Config.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::singleton;
 
-LAB_EXAMPLE("Singleton",
+HARNESS_EXAMPLE("Singleton",
             "Meyers' singleton: one lazily created, thread-safe instance") {
 
   LOG_SECTION("One instance, global access");

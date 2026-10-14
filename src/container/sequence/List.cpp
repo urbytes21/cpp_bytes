@@ -13,10 +13,10 @@
 #include <iterator>
 #include <list>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("List", "std::list: insert, traverse, erase, reorder, transfer") {
+HARNESS_EXAMPLE("List", "std::list: insert, traverse, erase, reorder, transfer") {
   std::list<int> values{1, 2, 3};
 
   LOG_SECTION("Insert and access");

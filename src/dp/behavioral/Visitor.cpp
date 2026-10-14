@@ -8,8 +8,8 @@
 #include "visitor/Visitor.hpp"
 #include "visitor/VisitorFactory.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -63,7 +63,7 @@ void with_variant() {
 
 }  // namespace
 
-LAB_EXAMPLE("Visitor",
+HARNESS_EXAMPLE("Visitor",
             "add operations without changing element classes; std::variant "
             "alternative") {
   classic();

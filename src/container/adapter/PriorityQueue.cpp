@@ -15,10 +15,10 @@
 #include <queue>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("PriorityQueue",
+HARNESS_EXAMPLE("PriorityQueue",
             "std::priority_queue: push, top, pop, max-heap, min-heap") {
 
   std::priority_queue<int> max_heap;

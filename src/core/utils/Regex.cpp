@@ -19,8 +19,8 @@
 #include <regex>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -89,7 +89,7 @@ void replacing() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Regex",
     "regex_match, regex_search, capture groups, iterators and regex_replace") {
   searching();

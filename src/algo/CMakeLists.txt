@@ -9,7 +9,7 @@ add_library(cppbytes_algo
 add_library(cppbytes::algo ALIAS cppbytes_algo)
 
 target_link_libraries(cppbytes_algo
-	PRIVATE cppbytes::lab
+	PRIVATE cppbytes::harness
 )
 
 target_compile_options(cppbytes_algo PRIVATE -Wall -Werror -Wextra)

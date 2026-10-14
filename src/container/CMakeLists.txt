@@ -21,4 +21,4 @@ add_library(cppbytes_container
 add_library(cppbytes::container ALIAS cppbytes_container)
 
 target_compile_options(cppbytes_container PRIVATE -Wall -Wextra -Werror)
-target_link_libraries(cppbytes_container PRIVATE cppbytes::lab)
+target_link_libraries(cppbytes_container PRIVATE cppbytes::harness)

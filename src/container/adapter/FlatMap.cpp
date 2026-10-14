@@ -14,13 +14,13 @@
 #include <string>
 #include <version>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 #if defined(__cpp_lib_flat_map) && __cpp_lib_flat_map >= 202207L
 #include <flat_map>
 
-LAB_EXAMPLE("FlatMap", "std::flat_map: insert, update, lookup, sorted traversal, erase") {
+HARNESS_EXAMPLE("FlatMap", "std::flat_map: insert, update, lookup, sorted traversal, erase") {
   std::flat_map<std::string, int> inventory{{"banana", 2}, {"apple", 5}};
 
   LOG_SECTION("Insert");
@@ -78,7 +78,7 @@ LAB_EXAMPLE("FlatMap", "std::flat_map: insert, update, lookup, sorted traversal,
   LOG_S("empty = " << inventory.empty());
 }
 #else
-LAB_EXAMPLE("FlatMap", "std::flat_map: requires C++23 and library support", lab::kDraft) {
+HARNESS_EXAMPLE("FlatMap", "std::flat_map: requires C++23 and library support", harness::kDraft) {
   LOG("std::flat_map is unavailable in this build. Requires C++23 and library support.");
 }
 #endif

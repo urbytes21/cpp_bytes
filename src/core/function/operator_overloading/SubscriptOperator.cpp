@@ -20,8 +20,8 @@
 #include <stdexcept>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -90,7 +90,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "SubscriptOperator",
     "operator[] const/non-const overloads, bounds-checked at(), operator()") {
   run();

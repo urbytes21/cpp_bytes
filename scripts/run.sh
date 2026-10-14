@@ -38,9 +38,9 @@ cppcheck \
     --inline-suppr \
     --quiet \
     --error-exitcode=1 \
-    -I include \
+    -I src/harness/include \
     --suppressions-list=.cppcheck-suppressions \
-    ./src ./include \
+    ./src \
     -isrc/embedded/
 
 echo "[OK] Static analysis passed"

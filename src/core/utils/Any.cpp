@@ -3,7 +3,7 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `lab::kDraft` from LAB_EXAMPLE at the bottom.
+// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom.
 //
 // Planned content:
 //   - std::any holds one value of any copyable type, with its type_info
@@ -18,8 +18,8 @@
 #include <array>
 #include <string_view>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -39,14 +39,14 @@ void outline() {
     LOG_S("  - " << point);
   }
   LOG("");
-  LOG("This example is still a draft. Write it, then remove lab::kDraft.");
+  LOG("This example is still a draft. Write it, then remove harness::kDraft.");
 }
 
 }  // namespace
 
-LAB_EXAMPLE("Any",
+HARNESS_EXAMPLE("Any",
             "type-erased storage for a single value of any type, and when "
             "variant or optional fit better",
-            lab::kDraft) {
+            harness::kDraft) {
   outline();
 }

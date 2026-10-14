@@ -25,7 +25,7 @@ EXCLUDE_PATTERNS       = */build*/* */_deps/* */.git/*
 IMAGE_PATH             = "@PROJECT_SOURCE_DIR@/docs"
 USE_MDFILE_AS_MAINPAGE = "@PROJECT_SOURCE_DIR@/README.md"
 STRIP_FROM_PATH        = "@PROJECT_SOURCE_DIR@"
-STRIP_FROM_INC_PATH    = "@PROJECT_SOURCE_DIR@/include"
+STRIP_FROM_INC_PATH    = "@PROJECT_SOURCE_DIR@/src/harness/include"
 
 # --- What to document ------------------------------------------------------
 # The lab is teaching material: show everything, including the helpers that
@@ -40,7 +40,7 @@ INTERNAL_DOCS          = YES
 SHOW_USED_FILES        = YES
 
 # --- Comment style ---------------------------------------------------------
-# Doxygen reads ///, /** */ and //!. The framework headers in include/lab use
+# Doxygen reads ///, /** */ and //!. The framework headers in src/harness/include/harness use
 # ///; the examples explain themselves in plain // comments, which show up in
 # the source browser instead.
 JAVADOC_AUTOBRIEF      = YES
@@ -54,13 +54,13 @@ SORT_MEMBER_DOCS       = NO
 SORT_BRIEF_DOCS        = NO
 
 # --- Preprocessing ---------------------------------------------------------
-# LAB_EXAMPLE(...) { ... } expands to a function definition. Doxygen skips
+# HARNESS_EXAMPLE(...) { ... } expands to a function definition. Doxygen skips
 # function-like macros by default (SKIP_FUNCTION_MACROS), which is what we
 # want: the example body is shown in the source browser, not as an API entry.
 ENABLE_PREPROCESSING   = YES
 MACRO_EXPANSION        = NO
 SKIP_FUNCTION_MACROS   = YES
-INCLUDE_PATH           = "@PROJECT_SOURCE_DIR@/include"
+INCLUDE_PATH           = "@PROJECT_SOURCE_DIR@/src/harness/include"
 
 # --- Source browser --------------------------------------------------------
 # The point of the lab is the code, so make every file browsable and linked.

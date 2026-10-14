@@ -3,9 +3,9 @@
 #include <iosfwd>
 #include <string_view>
 
-#include "lab/Registry.h"
+#include "harness/Registry.h"
 
-namespace lab {
+namespace harness {
 
 /// Runs one example between a header and a footer. Exceptions that escape the
 /// example are caught and reported. Returns true if the example succeeded.
@@ -16,4 +16,4 @@ bool runExample(const Example& example, std::ostream& out);
 int runAll(const Registry& registry, std::string_view filter,
            std::ostream& out);
 
-}  // namespace lab
+}  // namespace harness

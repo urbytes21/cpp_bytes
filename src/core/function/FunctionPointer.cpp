@@ -20,8 +20,8 @@
 #include <string>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -123,7 +123,7 @@ void memberFunctionPointers() {
 
 }  // namespace
 
-LAB_EXAMPLE("FunctionPointer",
+HARNESS_EXAMPLE("FunctionPointer",
             "function pointers, comparators, dispatch tables, member function "
             "pointers") {
   comparators();

@@ -3,8 +3,8 @@
 #include "proxy/Service.hpp"
 #include "proxy/ServiceFactory.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::proxy;
 
@@ -35,7 +35,7 @@ void with_proxy() {
 
 }  // namespace
 
-LAB_EXAMPLE("Proxy",
+HARNESS_EXAMPLE("Proxy",
             "a stand-in that adds lazy creation, access control and logging") {
   problem();
   with_proxy();

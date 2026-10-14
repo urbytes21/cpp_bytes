@@ -21,8 +21,8 @@
 #include <string_view>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -187,7 +187,7 @@ void stringView() {
 
 }  // namespace
 
-LAB_EXAMPLE("StdString",
+HARNESS_EXAMPLE("StdString",
             "std::string create/modify/search/convert, std::string_view") {
   create();
   modify();

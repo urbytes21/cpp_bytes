@@ -17,8 +17,8 @@
 #include <ostream>
 #include <sstream>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -135,7 +135,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("Friend",
+HARNESS_EXAMPLE("Friend",
             "friend functions, friend member functions and friend classes") {
   non_member::run();
   friend_member::run();

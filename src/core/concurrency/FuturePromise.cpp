@@ -23,8 +23,8 @@
 #include <thread>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -106,7 +106,7 @@ void exceptionExample() {
 
 }  // namespace
 
-LAB_EXAMPLE("FuturePromise",
+HARNESS_EXAMPLE("FuturePromise",
             "std::async, std::promise, std::packaged_task and exceptions") {
   asyncExample();
   promiseExample();

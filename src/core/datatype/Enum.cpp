@@ -17,8 +17,8 @@
 #include <string_view>
 #include <type_traits>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -113,7 +113,7 @@ void flags() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Enum",
     "unscoped vs scoped enums, underlying types, using enum, bit flags") {
   unscoped();

@@ -17,8 +17,8 @@
 #include <string>
 
 #include "TCPClient.h"
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -49,9 +49,9 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("SimpleTCPClient",
+HARNESS_EXAMPLE("SimpleTCPClient",
             "type lines and send them to the echo server on 127.0.0.1:8080",
-            lab::kInteractive) {
+            harness::kInteractive) {
   try {
     run();
   } catch (const std::exception& e) {

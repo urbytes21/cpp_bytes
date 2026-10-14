@@ -16,7 +16,7 @@ file(GLOB_RECURSE unit_test_sources CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR
 
 add_executable(${PROJECT_NAME}_unit_test
     ${unit_test_sources}
-    # Code under test that is not part of the lab library
+    # Code under test that is not part of the harness library
     ${PROJECT_SOURCE_DIR}/src/controller/pid/pid.cpp
 )
 
@@ -29,7 +29,7 @@ target_include_directories(${PROJECT_NAME}_unit_test
 # gmock_main provides main() and links GoogleTest as well
 target_link_libraries(${PROJECT_NAME}_unit_test
     PRIVATE
-        cppbytes::lab
+        cppbytes::harness
         GTest::gmock_main
 )
 

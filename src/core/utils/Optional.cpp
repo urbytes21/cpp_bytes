@@ -22,8 +22,8 @@
 #include <string>
 #include <string_view>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -116,7 +116,7 @@ void modifying() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Optional",
     "std::optional instead of magic values, null pointers or exceptions") {
   oldWays();

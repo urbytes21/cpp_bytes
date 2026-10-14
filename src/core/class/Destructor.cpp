@@ -19,8 +19,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -117,7 +117,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Destructor",
     "destruction order, virtual destructors, RAII and stack unwinding") {
   order::run();

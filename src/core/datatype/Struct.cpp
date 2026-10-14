@@ -16,8 +16,8 @@
 #include <cstdint>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -106,7 +106,7 @@ void padding() {
 
 }  // namespace
 
-LAB_EXAMPLE("Struct",
+HARNESS_EXAMPLE("Struct",
             "structs: initialization, passing, structured bindings, padding") {
   usage();
   padding();

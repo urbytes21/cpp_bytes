@@ -1,6 +1,6 @@
 #include <stack>
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -66,7 +66,7 @@ int tail_recursion(int n, int sum_so_far) {
 }
 }  // namespace
 
-LAB_EXAMPLE("Recursion", "") {
+HARNESS_EXAMPLE("Recursion", "") {
   LOG_S("sum 0 -> 100 = " << recursion(100));
   LOG_S("sum 0 -> 100 = " << sim_recursion(100));
   LOG_S("sum 0 -> 100 = " << tail_recursion(100, 0));

@@ -46,9 +46,10 @@ The scratch target is excluded from normal builds and does not link the lab exam
 **Project hierarchy**
 
 ```
-include/lab/   framework API: LAB_EXAMPLE, LOG..., registry, menu, runner
 src/
-  lab/         framework implementation
+  harness/     example infrastructure
+    include/harness/  public API: HARNESS_EXAMPLE, LOG..., registry, menu, runner
+    src/       implementation
   main.cpp     entry point: command line and menu
   core/        C++ language and standard library examples (incl. templates)
   dp/          design patterns (behavioral, creational, structural) and C++ idioms
@@ -121,8 +122,8 @@ cmake --build build && ./build/bin/cpp_bytes --run core/utils/Span
 By hand, a complete example is:
 
 ```cpp
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 void demo() {
@@ -131,7 +132,7 @@ void demo() {
 }
 }  // namespace
 
-LAB_EXAMPLE("Span", "std::span: a view over contiguous memory") { demo(); }
+HARNESS_EXAMPLE("Span", "std::span: a view over contiguous memory") { demo(); }
 ```
 
 No CMake edit is needed: every `.cpp` in a module folder is compiled, and the menu group comes
@@ -206,9 +207,9 @@ valgrind --leak-check=full ./build/bin/cpp_bytes --plain --run-all core/class
 ## 7. Static analysis, formatting and coverage
 
 ```bash
-# cppcheck (-I include is required so the LAB_EXAMPLE macro can be expanded)
+# cppcheck (-I src/harness/include is required so the HARNESS_EXAMPLE macro can be expanded)
 cppcheck --enable=warning,style,performance,portability --inconclusive --inline-suppr --quiet \
-         --error-exitcode=1 -I include --suppressions-list=.cppcheck-suppressions ./src ./include
+         --error-exitcode=1 -I src/harness/include --suppressions-list=.cppcheck-suppressions ./src
 
 # clang-tidy (configured by .clang-tidy)
 clang-tidy -p build $(git ls-files 'src/*.cpp')
@@ -285,8 +286,8 @@ docker push DOCKER_USERNAME/cpp-bytes
 | `gtkmm-4.0 not found` | `sudo apt install libgtkmm-4.0-dev`, or configure with `-DCPPBYTES_BUILD_GUI=OFF` |
 | FetchContent cannot download GoogleTest | configure with `-DCPPBYTES_BUILD_TESTS=OFF` |
 | `Does not match the generator used previously` | delete the `build/` directory and configure again |
-| `registry error: duplicate example id ...` | two `LAB_EXAMPLE` names collide in one folder |
-| cppcheck reports `syntax error` on `LAB_EXAMPLE` | add `-I include` so the macro can be expanded |
+| `registry error: duplicate example id ...` | two `HARNESS_EXAMPLE` names collide in one folder |
+| cppcheck reports `syntax error` on `HARNESS_EXAMPLE` | add `-I src/harness/include` so the macro can be expanded |
 | `push access denied` when pushing the image | `docker login` first |
 
 ---

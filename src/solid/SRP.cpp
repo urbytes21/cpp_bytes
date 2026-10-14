@@ -1,5 +1,5 @@
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 namespace p {
@@ -67,7 +67,7 @@ class SensorManager {
 
 }  // namespace
 
-LAB_EXAMPLE("SRP", "") {
+HARNESS_EXAMPLE("SRP", "") {
   {
     LOG("VIOLATE SRP");
     p::SensorManager mng;

@@ -52,7 +52,7 @@ add_subdirectory(structural/core/proxy)
 
 target_link_libraries(cppbytes_dp
 	PRIVATE
-		cppbytes::lab
+		cppbytes::harness
 		dp::chain_of_responsibility
 		dp::command
 		dp::iterator

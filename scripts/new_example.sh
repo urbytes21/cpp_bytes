@@ -5,7 +5,7 @@
 #   scripts/new_example.sh core/utils Span "std::span: a view over contiguous memory"
 #   scripts/new_example.sh --draft core/utils Mdspan "std::mdspan: multidimensional views"
 #
-# --draft scaffolds a topic to write later: it registers with lab::kDraft, so
+# --draft scaffolds a topic to write later: it registers with harness::kDraft, so
 # the menu marks it [draft] and running it prints its own outline.
 #
 # Creates src/<folder>/<Name>.cpp. Add the file to your module's CMakeLists.txt
@@ -60,7 +60,7 @@ cat > "$file" <<EOF
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop \`lab::kDraft\` from LAB_EXAMPLE at the bottom.
+// demonstrations and drop \`harness::kDraft\` from HARNESS_EXAMPLE at the bottom.
 //
 // Planned content:
 //   - ...
@@ -72,8 +72,8 @@ cat > "$file" <<EOF
 #include <array>
 #include <string_view>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -90,12 +90,12 @@ void outline() {
     LOG_S("  - " << point);
   }
   LOG("");
-  LOG("This example is still a draft. Write it, then remove lab::kDraft.");
+  LOG("This example is still a draft. Write it, then remove harness::kDraft.");
 }
 
 }  // namespace
 
-LAB_EXAMPLE("${name}", "${description}", lab::kDraft) {
+HARNESS_EXAMPLE("${name}", "${description}", harness::kDraft) {
   outline();
 }
 EOF
@@ -113,8 +113,8 @@ cat > "$file" <<EOF
 // Reference: https://en.cppreference.com/w/cpp
 // -----------------------------------------------------------------------------
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -126,7 +126,7 @@ void basics() {
 
 }  // namespace
 
-LAB_EXAMPLE("${name}", "${description}") {
+HARNESS_EXAMPLE("${name}", "${description}") {
   basics();
 }
 EOF

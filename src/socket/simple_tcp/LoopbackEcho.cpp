@@ -19,8 +19,8 @@
 
 #include "TCPClient.h"
 #include "TCPServer.h"
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -59,7 +59,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("LoopbackEcho",
+HARNESS_EXAMPLE("LoopbackEcho",
             "TCP server thread and client in one process over 127.0.0.1") {
   run();
 }

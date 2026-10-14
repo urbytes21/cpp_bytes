@@ -18,8 +18,8 @@
 #include <string>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -128,7 +128,7 @@ void aggregateInitialization() {
 
 }  // namespace
 
-LAB_EXAMPLE("Initialization",
+HARNESS_EXAMPLE("Initialization",
             "default, value, direct, copy, list and aggregate initialization") {
   defaultInitialization();
   valueInitialization();

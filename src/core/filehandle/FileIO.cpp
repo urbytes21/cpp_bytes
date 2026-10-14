@@ -18,8 +18,8 @@
 #include <fstream>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -95,6 +95,6 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("FileIO", "write, append and read text files with fstream") {
+HARNESS_EXAMPLE("FileIO", "write, append and read text files with fstream") {
   run();
 }

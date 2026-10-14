@@ -1,5 +1,5 @@
-#include "lab/Menu.h"
-#include "lab/Runner.h"
+#include "harness/Menu.h"
+#include "harness/Runner.h"
 
 #include <algorithm>
 #include <cctype>
@@ -10,7 +10,7 @@
 #include <vector>
 
 
-namespace lab {
+namespace harness {
 namespace {
 
 constexpr std::size_t kRuleWidth = 72;
@@ -252,4 +252,4 @@ void runMenu(const Registry& registry, std::istream& in, std::ostream& out) {
   }
 }
 
-}  // namespace lab
+}  // namespace harness

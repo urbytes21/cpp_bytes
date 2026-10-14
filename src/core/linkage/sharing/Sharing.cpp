@@ -18,8 +18,8 @@
 #include "external/constants.h"
 #include "inline/constants.h"
 #include "internal/constants.h"
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 // Defined in external/constants.cpp: addresses of the constants as that file sees them.
 namespace sharing_demo {
@@ -55,7 +55,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Sharing",
     "inline, internal and extern global constants shared between files") {
   run();

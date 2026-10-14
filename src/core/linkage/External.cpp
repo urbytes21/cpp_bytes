@@ -4,7 +4,7 @@
 
 #include "External.h"
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace external {
 

@@ -21,8 +21,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -91,7 +91,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("Encapsulation",
+HARNESS_EXAMPLE("Encapsulation",
             "private data, class invariants, getters and setters") {
   run();
 }

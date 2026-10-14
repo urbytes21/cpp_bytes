@@ -1,6 +1,6 @@
 #include "SmsDecorator.hpp"
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace dp::decorator {
 

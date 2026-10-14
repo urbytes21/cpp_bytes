@@ -1,9 +1,9 @@
-#include "lab/CommandLine.h"
+#include "harness/CommandLine.h"
 
 #include <algorithm>
 #include <cctype>
 
-namespace lab {
+namespace harness {
 namespace {
 
 std::string toLower(std::string_view text) {
@@ -169,4 +169,4 @@ Examples:
   return text;
 }
 
-}  // namespace lab
+}  // namespace harness

@@ -20,13 +20,13 @@
 #include <exception>
 
 #include "TCPServer.h"
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("SimpleTCPServer",
+HARNESS_EXAMPLE("SimpleTCPServer",
             "echo server on 127.0.0.1:8080, one client at a time (telnet "
             "localhost 8080)",
-            lab::kInteractive) {
+            harness::kInteractive) {
   net::TCPServer server{8080};
   try {
     server.start();  // blocks until a client sends SHUTDOWN

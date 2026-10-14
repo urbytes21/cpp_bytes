@@ -3,7 +3,7 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `lab::kDraft` from LAB_EXAMPLE at the bottom
+// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom
 //
 // Planned content:
 //   - class Widget { struct Impl; std::unique_ptr<Impl> impl_; };
@@ -18,8 +18,8 @@
 #include <array>
 #include <string_view>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -40,14 +40,14 @@ void outline() {
     LOG_S("  - " << point);
   }
   LOG("");
-  LOG("This example is still a draft. Write it, then remove lab::kDraft.");
+  LOG("This example is still a draft. Write it, then remove harness::kDraft.");
 }
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Pimpl",
     "hide the implementation behind a pointer: stable ABI and faster rebuilds",
-    lab::kDraft) {
+    harness::kDraft) {
   outline();
 }

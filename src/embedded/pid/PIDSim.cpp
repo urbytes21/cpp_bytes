@@ -18,8 +18,8 @@
 #include <cmath>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 #include "pid.h"
 
 namespace {
@@ -65,6 +65,6 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("PIDSim", "simulate a PID controller converging to a setpoint") {
+HARNESS_EXAMPLE("PIDSim", "simulate a PID controller converging to a setpoint") {
   run();
 }

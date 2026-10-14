@@ -1,4 +1,4 @@
-#include "lab/Runner.h"
+#include "harness/Runner.h"
 
 #include <chrono>
 #include <exception>
@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-namespace lab {
+namespace harness {
 namespace {
 
 constexpr std::size_t kRuleWidth = 72;
@@ -89,4 +89,4 @@ int runAll(const Registry& registry, std::string_view filter,
   return static_cast<int>(failed.size());
 }
 
-}  // namespace lab
+}  // namespace harness

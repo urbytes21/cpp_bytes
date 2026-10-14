@@ -18,8 +18,8 @@
 #include <memory>
 #include <new>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -96,7 +96,7 @@ void nothrowNew() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "AllocationOperator",
     "class-specific operator new/delete, new[]/delete[], placement new") {
   singleObject();

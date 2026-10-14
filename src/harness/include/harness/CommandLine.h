@@ -5,7 +5,7 @@
 #include <string_view>
 #include <vector>
 
-namespace lab {
+namespace harness {
 
 enum class Command {
   kMenu,     ///< interactive menu (default)
@@ -42,4 +42,4 @@ std::string_view toString(AppMode mode);
 /// Accepts "dev", "uat" and "prod" (case-insensitive).
 std::optional<AppMode> parseAppMode(std::string_view text);
 
-}  // namespace lab
+}  // namespace harness

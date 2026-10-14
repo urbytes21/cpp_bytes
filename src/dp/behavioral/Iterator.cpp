@@ -6,12 +6,12 @@
 #include "iterator/Ring.hpp"
 #include "iterator/VectorCollection.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::iterator;
 
-LAB_EXAMPLE("Iterator",
+HARNESS_EXAMPLE("Iterator",
             "traverse collections without exposing their storage; "
             "begin()/end() in C++") {
   LOG_SECTION("Classic Iterator: one client, two storages");

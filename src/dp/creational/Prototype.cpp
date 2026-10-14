@@ -6,12 +6,12 @@
 #include "prototype/ExtensionRegistry.hpp"
 #include "prototype/LoggerExtension.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::prototype;
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Prototype",
     "copy objects through an interface with virtual clone() and presets") {
 

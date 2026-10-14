@@ -1,10 +1,10 @@
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 #include "state/Device.hpp"
 #include "state/DeviceStateFactory.hpp"
 
-LAB_EXAMPLE("State",
+HARNESS_EXAMPLE("State",
             "an object changes behavior with its state: one class per state") {
   LOG_SECTION("A device moving through Idle -> Processing -> Error states");
 

@@ -13,8 +13,8 @@
 // Reference: https://en.cppreference.com/w/cpp/language/cast_operator
 // -----------------------------------------------------------------------------
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -73,7 +73,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "TypeCast",
     "implicit and explicit conversion operators, explicit operator bool") {
   run();

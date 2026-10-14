@@ -12,10 +12,10 @@
 #include <algorithm>
 #include <deque>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("Deque", "std::deque: access, both ends, traverse, erase") {
+HARNESS_EXAMPLE("Deque", "std::deque: access, both ends, traverse, erase") {
   std::deque<int> values{1, 2, 3};
 
   LOG_SECTION("Insert at both ends and in the middle");

@@ -1,6 +1,6 @@
 # API documentation with Doxygen
 
-The framework headers in `include/lab/` are documented with `///` comments, and every example is
+The framework headers in `src/harness/include/harness/` are documented with `///` comments, and every example is
 browsable as source. Doxygen turns both into a searchable HTML site: the front page is the project
 [README](../README.md), the guides become "Related Pages", and "Files" lets you read any example
 with cross-linked identifiers.
@@ -42,7 +42,7 @@ Doxygen reads `///`, `//!` and `/** ... */` comments. The lab uses them like thi
 ```cpp
 /// Collection of all examples.
 ///
-/// Examples register themselves through LAB_EXAMPLE while the program starts.
+/// Examples register themselves through HARNESS_EXAMPLE while the program starts.
 class Registry {
  public:
   /// Registers one example.
@@ -59,7 +59,7 @@ Useful commands inside a comment: `@brief`, `@param`, `@return`, `@note`, `@warn
 The ~100 example files deliberately keep their teaching text in plain `//` comments: they explain a
 concept in order, not an API. `EXTRACT_ALL` and `SOURCE_BROWSER` are on, so those files still appear
 under "Files" with their comments intact - no rewriting needed. When you add a header to
-`include/lab/`, document it with `///`, because that is what becomes the public API reference.
+`src/harness/include/harness/`, document it with `///`, because that is what becomes the public API reference.
 
 ---
 ## 3. CI: publish to GitHub Pages

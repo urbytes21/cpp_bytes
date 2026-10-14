@@ -9,7 +9,7 @@ add_library(cppbytes_solid
 add_library(cppbytes::solid ALIAS cppbytes_solid)
 
 target_link_libraries(cppbytes_solid
-	PRIVATE cppbytes::lab
+	PRIVATE cppbytes::harness
 )
 
 target_compile_options(cppbytes_solid PRIVATE -Wall -Werror -Wextra)

@@ -18,8 +18,8 @@
 #include <cstddef>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -36,7 +36,7 @@ consteval int cube(int x) {
 constinit int g_counter = square(3);
 
 // A macro is plain text replacement: no type, no scope, no debugger symbol.
-#define LAB_GRAVITY_MACRO 9.8
+#define HARNESS_GRAVITY_MACRO 9.8
 
 class Sensor {
  public:
@@ -79,7 +79,7 @@ void compileTimeConstants() {
   LOG_S("square(side) at run time = " << runtime_area);
   LOG_S("int buffer[square(2)] has " << sizeof(buffer) / sizeof(buffer[0])
                                      << " elements");
-  LOG_S("LAB_GRAVITY_MACRO = " << LAB_GRAVITY_MACRO
+  LOG_S("HARNESS_GRAVITY_MACRO = " << HARNESS_GRAVITY_MACRO
                                << " (prefer constexpr over #define)");
 
   if constexpr (sizeof(void*) == 8) {  // the other branch is discarded
@@ -112,9 +112,9 @@ void mutableAndVolatile() {
 
 }  // namespace
 
-#undef LAB_GRAVITY_MACRO
+#undef HARNESS_GRAVITY_MACRO
 
-LAB_EXAMPLE("TypeQualifier",
+HARNESS_EXAMPLE("TypeQualifier",
             "const, constexpr, consteval, constinit, mutable, volatile") {
   constVariables();
   compileTimeConstants();

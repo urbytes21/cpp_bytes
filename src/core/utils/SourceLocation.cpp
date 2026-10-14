@@ -3,12 +3,12 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `lab::kDraft` from LAB_EXAMPLE at the bottom.
+// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom.
 //
 // Planned content:
 //   - std::source_location::current() as a default argument
 //   - file_name, line, column and function_name
-//   - a logging helper that reports its caller (this is how lab/Logger.h works)
+//   - a logging helper that reports its caller (this is how harness/Logger.h works)
 //   - why this replaces __FILE__ / __LINE__ macros
 //   - std::stacktrace (C++23) and linking with -lstdc++exp
 //
@@ -18,8 +18,8 @@
 #include <array>
 #include <string_view>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -28,7 +28,7 @@ namespace {
 constexpr std::array<std::string_view, 5> kPlanned{
     "std::source_location::current() as a default argument",
     "file_name, line, column and function_name",
-    "a logging helper that reports its caller (this is how lab/Logger.h works)",
+    "a logging helper that reports its caller (this is how harness/Logger.h works)",
     "why this replaces __FILE__ / __LINE__ macros",
     "std::stacktrace (C++23) and linking with -lstdc++exp",
 };
@@ -41,13 +41,13 @@ void outline() {
     LOG_S("  - " << point);
   }
   LOG("");
-  LOG("This example is still a draft. Write it, then remove lab::kDraft.");
+  LOG("This example is still a draft. Write it, then remove harness::kDraft.");
 }
 
 }  // namespace
 
-LAB_EXAMPLE("SourceLocation",
+HARNESS_EXAMPLE("SourceLocation",
             "capture the call site without macros, and print a stack trace",
-            lab::kDraft) {
+            harness::kDraft) {
   outline();
 }

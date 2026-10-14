@@ -1,12 +1,12 @@
 #include "memento/Editor.hpp"
 #include "memento/History.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::memento;
 
-LAB_EXAMPLE("Memento",
+HARNESS_EXAMPLE("Memento",
             "save and restore state (undo) without breaking encapsulation") {
   Editor editor;
   History history{editor};

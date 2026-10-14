@@ -3,10 +3,10 @@
 #include <atomic>
 #include <mutex>
 #include <source_location>
-#include <string_view>
 #include <sstream>  // IWYU pragma: keep
+#include <string_view>
 
-namespace lab {
+namespace harness {
 class Logger {
  public:
   static Logger& instance();
@@ -36,21 +36,21 @@ class Logger {
   std::atomic<bool> use_color_;
 };
 
-}  // namespace lab
+}  // namespace harness
 
 /// @brief Log a string
-#define LOG(message) ::lab::Logger::instance().log(message)
+#define LOG(message) ::harness::Logger::instance().log(message)
 
 /// @brief Log anything that can be streamed into std::ostream.
-#define LOG_S(...)                                        \
-  do {                                                    \
-    std::ostringstream lab_log_stream_;                   \
-    lab_log_stream_ << __VA_ARGS__;                       \
-    ::lab::Logger::instance().log(lab_log_stream_.str()); \
+#define LOG_S(...)                                                \
+  do {                                                            \
+    std::ostringstream harness_log_stream_;                       \
+    harness_log_stream_ << __VA_ARGS__;                           \
+    ::harness::Logger::instance().log(harness_log_stream_.str()); \
   } while (false)
 
 /// @brief Log the signature of the current function
-#define LOG_FUNC() ::lab::Logger::instance().logFunction()
+#define LOG_FUNC() ::harness::Logger::instance().logFunction()
 
 /// @brief Print a separator to structure the output
-#define LOG_SECTION(title) ::lab::Logger::instance().section(title)
+#define LOG_SECTION(title) ::harness::Logger::instance().section(title)

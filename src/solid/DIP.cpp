@@ -1,5 +1,5 @@
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 namespace p {
@@ -55,7 +55,7 @@ void Switch::toggle(bool on) {
 
 }  // namespace
 
-LAB_EXAMPLE("DIP", "") {
+HARNESS_EXAMPLE("DIP", "") {
   {
     LOG("VIOLATE DIP");
     p::Switch bad_switch;

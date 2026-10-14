@@ -109,7 +109,7 @@ List every unfinished example with:
 | `std::bit_cast` | done | `core/datatype/Union` |
 | `<bit>`: `popcount`, `rotl`, `bit_width` | **draft** | `core/datatype/BitOperations` |
 | Calendar and time zones in `<chrono>` | done | `core/datetime/Time` |
-| `std::source_location` | partial | used by `lab/Logger`; explained in `core/utils/SourceLocation` *(draft)* |
+| `std::source_location` | partial | used by `harness/Logger`; explained in `core/utils/SourceLocation` *(draft)* |
 | `starts_with` / `ends_with`, `erase_if` | done | `core/string/StdString`, `core/container/sequence/Vector` |
 | `using enum` | done | `core/datatype/Enum` |
 | `std::cmp_less` and friends | **draft** | `core/utils/Utility` |
@@ -158,7 +158,7 @@ already shown elsewhere (see [src/dp/idiom/README.md](../src/dp/idiom/README.md)
 1. Run it: `./build/bin/cpp_bytes --run core/utils/Expected` - it prints its own outline.
 2. Open the file, replace `outline()` with real demonstrations (keep helpers in the anonymous
    namespace, structure the output with `LOG_SECTION`).
-3. Remove `lab::kDraft` from `LAB_EXAMPLE` and update the table in the folder's `README.md`.
+3. Remove `harness::kDraft` from `HARNESS_EXAMPLE` and update the table in the folder's `README.md`.
 4. `cmake --build build && ctest --test-dir build -R "example:core/utils/Expected"`.
 
 Conventions and the full checklist: [adding-examples.md](adding-examples.md).

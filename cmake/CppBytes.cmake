@@ -23,7 +23,7 @@ function(cppbytes_add_example_module directory)
 
     string(MAKE_C_IDENTIFIER "cppbytes_examples_${directory}" target)
     add_library(${target} OBJECT ${sources})
-    target_link_libraries(${target} PUBLIC cppbytes::lab)
+    target_link_libraries(${target} PUBLIC cppbytes::harness)
 
     set(CPPBYTES_EXAMPLE_TARGETS ${CPPBYTES_EXAMPLE_TARGETS} ${target} PARENT_SCOPE)
 endfunction()

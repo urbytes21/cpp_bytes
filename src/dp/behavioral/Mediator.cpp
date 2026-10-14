@@ -1,12 +1,12 @@
 #include "mediator/Aircraft.hpp"
 #include "mediator/ControlTowerFactory.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 using namespace dp::mediator;
 
-LAB_EXAMPLE("Mediator",
+HARNESS_EXAMPLE("Mediator",
             "components coordinate through a mediator instead of each other") {
   LOG_SECTION("Three aircraft, one runway, coordinated by the tower");
 

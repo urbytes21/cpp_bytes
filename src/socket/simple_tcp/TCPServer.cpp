@@ -11,7 +11,7 @@
 #include <string>
 #include <system_error>
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace net {
 namespace {

@@ -20,8 +20,8 @@
 #include <utility>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -311,7 +311,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("Constructor",
+HARNESS_EXAMPLE("Constructor",
             "initializer lists, default, delegating, copy, move and explicit "
             "constructors") {
   member_initializer_list::run();

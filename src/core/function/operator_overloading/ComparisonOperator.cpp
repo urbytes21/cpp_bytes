@@ -21,8 +21,8 @@
 #include <string>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -107,7 +107,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "ComparisonOperator",
     "C++20 operator<=> and ==, rewritten comparisons, ordering categories") {
   run();

@@ -1,6 +1,6 @@
 #include <string>
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 /// @brief A Linked List Node
@@ -53,6 +53,6 @@ void raw_linkedlist() {
 
 }  // namespace
 
-LAB_EXAMPLE("LinkedList", "") {
+HARNESS_EXAMPLE("LinkedList", "") {
   raw_linkedlist();
 }

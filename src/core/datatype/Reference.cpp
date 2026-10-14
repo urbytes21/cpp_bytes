@@ -16,8 +16,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -101,7 +101,7 @@ void rvalueReferences() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Reference",
     "lvalue and rvalue references, const& lifetime extension, std::move") {
   basics();

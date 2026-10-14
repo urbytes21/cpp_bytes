@@ -29,8 +29,8 @@
 #include <cstring>
 #include <exception>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace net {
 
@@ -100,9 +100,9 @@ void MultiTCPServer::disconnectAllClients() {
 
 }  // namespace net
 
-LAB_EXAMPLE("MultiTCPServer",
+HARNESS_EXAMPLE("MultiTCPServer",
             "echo server on 127.0.0.1:8080 with one thread per client",
-            lab::kInteractive) {
+            harness::kInteractive) {
   net::MultiTCPServer server{8080};
   try {
     server.start();  // blocks until a client sends SHUTDOWN

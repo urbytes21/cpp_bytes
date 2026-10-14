@@ -1,5 +1,5 @@
-// #include "lab/Example.h"
-// #include "lab/Logger.h"
+// #include "harness/Example.h"
+// #include "harness/Logger.h"
 
 // namespace {
 // const int kModulus = 1000000007;
@@ -47,6 +47,6 @@
 
 // }  // namespace
 
-// LAB_EXAMPLE("Hash Algorithm", "Hash") {
+// HARNESS_EXAMPLE("Hash Algorithm", "Hash") {
 //   basics_bash();
 // }

@@ -20,8 +20,8 @@
 #include <sstream>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -94,7 +94,7 @@ void customType() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "StringFormatting",
     "std::format, concatenation, ostringstream, snprintf, custom formatters") {
   stdFormat();

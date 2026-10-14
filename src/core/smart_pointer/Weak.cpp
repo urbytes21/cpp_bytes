@@ -19,8 +19,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -118,7 +118,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Weak",
     "std::weak_ptr: lock/expired, observers and breaking shared_ptr cycles") {
   observing();

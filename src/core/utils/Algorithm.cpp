@@ -19,8 +19,8 @@
 #include <string>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -138,7 +138,7 @@ void ranges() {
 
 }  // namespace
 
-LAB_EXAMPLE("Algorithm",
+HARNESS_EXAMPLE("Algorithm",
             "find/count/sort/transform/accumulate and C++20 ranges pipelines") {
   searching();
   ordering();

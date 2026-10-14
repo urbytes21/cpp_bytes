@@ -10,7 +10,7 @@ ctest --test-dir build -L example                       # run every example once
 |---|---|
 | `gtest_primer/` | tutorial tests: `TEST`, `TEST_F`, `TEST_P`, mocks and fakes |
 | `mock/` | the Turtle interface, a mock, a fake and the `Painter` under test |
-| `lab/` | tests for the lab framework: registry, command line, menu and runner |
+| `harness/` | tests for the example harness: registry, command line, menu and runner |
 | `controller/` | tests for the PID controller |
 
 Every `*Test.cpp` below `tests/` is compiled automatically - just add a file.

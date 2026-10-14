@@ -47,7 +47,7 @@ jobs:
       # -------------------------------------------------------
       # Step 2: Run Cppcheck (Static Analysis)
       # - Scans for common C++ issues (style, memory, logic)
-      # - -I include lets cppcheck understand the LAB_EXAMPLE macro
+      # - -I src/harness/include lets cppcheck understand the HARNESS_EXAMPLE macro
       # - https://cppcheck.sourceforge.io/manual.pdf
       # -------------------------------------------------------
       - name: Run static analysis with Cppcheck
@@ -58,9 +58,9 @@ jobs:
                    --quiet \
                    --inline-suppr \
                    --error-exitcode=1 \
-                   -I include \
+                   -I src/harness/include \
                    --suppressions-list=.cppcheck-suppressions \
-                   ./src ./include
+                   ./src
 
       # -------------------------------------------------------
       # Step 3: Configure and build the project

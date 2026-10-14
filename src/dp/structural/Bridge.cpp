@@ -3,8 +3,8 @@
 #include "bridge/RendererFactory.hpp"
 #include "bridge/Widget.hpp"
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -69,7 +69,7 @@ void with_bridge() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Bridge",
     "separate abstraction from implementation to avoid M x N subclasses") {
   problem::run();

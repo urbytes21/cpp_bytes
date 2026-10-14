@@ -22,8 +22,8 @@
 #include <sstream>
 #include <string>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -108,7 +108,7 @@ void stdFormat() {
 
 }  // namespace
 
-LAB_EXAMPLE("OutputFormatting",
+HARNESS_EXAMPLE("OutputFormatting",
             "iomanip flags and manipulators, sticky state, std::format") {
   flags();
   numberBases();

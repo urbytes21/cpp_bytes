@@ -1,6 +1,6 @@
 #include "LinuxRenderer.hpp"
 
-#include "lab/Logger.h"
+#include "harness/Logger.h"
 
 namespace dp::bridge {
 

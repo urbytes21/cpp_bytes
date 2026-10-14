@@ -19,8 +19,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -227,7 +227,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("RuleOfThreeFiveZero",
+HARNESS_EXAMPLE("RuleOfThreeFiveZero",
             "which special member functions to write, and when to write none") {
   problem::run();
   rule_of_three::run();

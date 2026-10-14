@@ -1,7 +1,7 @@
 #include <cassert>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 namespace p {
@@ -82,7 +82,7 @@ class Square final : public Shape {
 }  // namespace s
 }  // namespace
 
-LAB_EXAMPLE("LSP", "") {
+HARNESS_EXAMPLE("LSP", "") {
   {
     LOG("VIOLATE LSP");
     auto set_and_verify = [](p::Rectangle& r) {

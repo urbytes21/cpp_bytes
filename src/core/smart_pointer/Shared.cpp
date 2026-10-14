@@ -19,8 +19,8 @@
 #include <string>
 #include <utility>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -115,7 +115,7 @@ void customDeleter() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "Shared",
     "std::shared_ptr: reference counting, const sharing, shared_from_this") {
   sharedOwnership();

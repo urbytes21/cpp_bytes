@@ -19,8 +19,8 @@
 #include <string_view>
 #include <thread>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -96,7 +96,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "RaceCondition",
     "lost updates from a data race, fixed with std::mutex or std::atomic") {
   problem::counter = 0;

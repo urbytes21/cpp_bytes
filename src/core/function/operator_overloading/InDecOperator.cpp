@@ -11,8 +11,8 @@
 // Reference: https://en.cppreference.com/w/cpp/language/operator_incdec
 // -----------------------------------------------------------------------------
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -74,7 +74,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("InDecOperator",
+HARNESS_EXAMPLE("InDecOperator",
             "prefix and postfix ++/--, why ++it is preferred") {
   run();
 }

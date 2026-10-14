@@ -23,8 +23,8 @@
 #include <utility>
 #include <vector>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -125,7 +125,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE(
+HARNESS_EXAMPLE(
     "BinaryFileHandling",
     "write/read binary records, serialize strings, seekg random access") {
   run();

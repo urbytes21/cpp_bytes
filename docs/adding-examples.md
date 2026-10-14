@@ -34,8 +34,8 @@ the new file on its own (CMake globs with `CONFIGURE_DEPENDS`).
 #include <span>
 #include <vector>
 
-#include "lab/Example.h"   // LAB_EXAMPLE
-#include "lab/Logger.h"    // LOG, LOG_S, LOG_FUNC, LOG_SECTION
+#include "harness/Example.h"   // HARNESS_EXAMPLE
+#include "harness/Logger.h"    // LOG, LOG_S, LOG_FUNC, LOG_SECTION
 
 namespace {  // everything file-local: no name clashes with other examples
 
@@ -56,27 +56,27 @@ void basics() {
 
 }  // namespace
 
-LAB_EXAMPLE("Span", "std::span: a view over contiguous memory") {
+HARNESS_EXAMPLE("Span", "std::span: a view over contiguous memory") {
   basics();
 }
 ```
 
-### LAB_EXAMPLE
+### HARNESS_EXAMPLE
 
 ```cpp
-LAB_EXAMPLE(name, description [, flags]) { body }
+HARNESS_EXAMPLE(name, description [, flags]) { body }
 ```
 
 | Part          | Meaning                                                                           |
 |---------------|-----------------------------------------------------------------------------------|
 | `name`        | Short name shown in the menu. It must be unique in its folder and contain no spaces or `/`. |
 | `description` | One line shown next to the name and searched by `--list` and the menu search.   |
-| `flags`       | Optional, combine with `|`. `lab::kInteractive` marks examples that need a human or another process; `lab::kDraft` marks a scaffold that is not written yet. |
+| `flags`       | Optional, combine with `|`. `harness::kInteractive` marks examples that need a human or another process; `harness::kDraft` marks a scaffold that is not written yet. |
 | folder        | Taken from the file's location: `src/core/utils/Span.cpp` becomes group `core/utils`. |
 | id            | `<folder>/<name>`, e.g. `core/utils/Span`. Use it with `--run`.                     |
 
 How it works: the macro declares a file-local function and registers its address with
-`lab::Registry` from a static initializer, which runs before `main()`. The braces that follow the
+`harness::Registry` from a static initializer, which runs before `main()`. The braces that follow the
 macro become the body of that function. Duplicate ids and invalid names are reported when the
 program starts.
 
@@ -108,9 +108,9 @@ print only the message.
   Restore global state you change, such as `std::set_terminate`.
 - **Be fast and non-interactive** unless the topic needs otherwise. Keep sleeps short. Use
   `std::istringstream` instead of `std::cin`. Mark examples that must wait for a user or a peer
-  with `lab::kInteractive`.
+  with `harness::kInteractive`.
 - Format with the repository's `.clang-format` (Google-based style).
-- **Drafts:** an example that only describes what it should teach keeps `lab::kDraft`. The menu
+- **Drafts:** an example that only describes what it should teach keeps `harness::kDraft`. The menu
   shows it as `[draft]`, and running it prints the outline from its header comment. Remove the flag
   in the same commit that writes the code. The open ones are listed in
   [cpp-standards-coverage.md](cpp-standards-coverage.md).
@@ -147,6 +147,6 @@ To start a new module such as `src/algorithms/`:
 
 ## 6. Standalone programs
 
-Programs with their own `main()` do not use `LAB_EXAMPLE`: GUI apps, plugins, and firmware. Give
+Programs with their own `main()` do not use `HARNESS_EXAMPLE`: GUI apps, plugins, and firmware. Give
 them their own `CMakeLists.txt`, as in `src/ap` and `src/demo`, and add them with
 `add_subdirectory()` in `src/CMakeLists.txt`.

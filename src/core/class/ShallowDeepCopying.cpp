@@ -16,8 +16,8 @@
 
 #include <memory>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -143,7 +143,7 @@ void run() {
 
 }  // namespace
 
-LAB_EXAMPLE("ShallowDeepCopying",
+HARNESS_EXAMPLE("ShallowDeepCopying",
             "why copying a pointer member is not copying the data") {
   shallow::run();
   deep::run();

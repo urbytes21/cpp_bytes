@@ -18,8 +18,8 @@
 #include <type_traits>
 #include <variant>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
 namespace {
 
@@ -119,7 +119,7 @@ void taggedUnions() {
 
 }  // namespace
 
-LAB_EXAMPLE("Union",
+HARNESS_EXAMPLE("Union",
             "unions, the active member rule, std::bit_cast, tagged unions and "
             "std::variant") {
   rawUnion();

@@ -11,10 +11,10 @@
 #include <algorithm>
 #include <array>
 
-#include "lab/Example.h"
-#include "lab/Logger.h"
+#include "harness/Example.h"
+#include "harness/Logger.h"
 
-LAB_EXAMPLE("Array", "std::array: initialize, access, update, traverse") {
+HARNESS_EXAMPLE("Array", "std::array: initialize, access, update, traverse") {
   LOG_SECTION("Initialize");
 
   // generic lamba
