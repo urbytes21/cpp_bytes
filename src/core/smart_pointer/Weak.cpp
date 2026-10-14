@@ -19,7 +19,7 @@
 #include <string>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -118,7 +118,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Weak",
     "std::weak_ptr: lock/expired, observers and breaking shared_ptr cycles") {
   observing();

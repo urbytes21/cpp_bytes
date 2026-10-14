@@ -18,7 +18,7 @@
 #include "external/constants.h"
 #include "inline/constants.h"
 #include "internal/constants.h"
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 // Defined in external/constants.cpp: addresses of the constants as that file sees them.
@@ -55,7 +55,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Sharing",
     "inline, internal and extern global constants shared between files") {
   run();

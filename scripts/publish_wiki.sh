@@ -46,8 +46,8 @@ page="$(cat <<PAGE
 ## Documentation
 
 - **[API documentation]($PAGES_URL)** - generated with Doxygen on every push to \`master\`
-- [Learning path]($BLOB/docs/learning-path.md) - a suggested order through the examples
-- [Adding examples]($BLOB/docs/adding-examples.md) - how the lab works and how to extend it
+- [Learning path]($BLOB/docs/learning-path.md) - learn C++ one byte at a time
+- [Adding a byte]($BLOB/docs/adding-examples.md) - contribute a learning byte with HARNESS_BYTE
 - [Topic index]($BLOB/docs/README.md) - every module and what it covers
 - [Doxygen setup]($BLOB/docs/doxygen.md) - generating and publishing these pages
 

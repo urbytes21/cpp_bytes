@@ -3,7 +3,7 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom.
+// demonstrations and drop `harness::kDraft` from HARNESS_BYTE at the bottom.
 //
 // Planned content:
 //   - a static data member is shared by every object, and needs one definition
@@ -18,7 +18,7 @@
 #include <array>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -44,7 +44,7 @@ void outline() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("StaticMember",
+HARNESS_BYTE("StaticMember",
             "static data members and functions, inline static, constexpr "
             "static and instance counters",
             harness::kDraft) {

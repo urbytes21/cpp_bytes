@@ -18,7 +18,7 @@
 #include <cmath>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 #include "pid.h"
 
@@ -65,6 +65,6 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("PIDSim", "simulate a PID controller converging to a setpoint") {
+HARNESS_BYTE("PIDSim", "simulate a PID controller converging to a setpoint") {
   run();
 }

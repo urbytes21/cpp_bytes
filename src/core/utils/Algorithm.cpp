@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -138,7 +138,7 @@ void ranges() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Algorithm",
+HARNESS_BYTE("Algorithm",
             "find/count/sort/transform/accumulate and C++20 ranges pipelines") {
   searching();
   ordering();

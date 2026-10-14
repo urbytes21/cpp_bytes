@@ -22,7 +22,7 @@
 #include <string>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -116,7 +116,7 @@ void modifying() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Optional",
     "std::optional instead of magic values, null pointers or exceptions") {
   oldWays();

@@ -1,4 +1,4 @@
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -67,7 +67,7 @@ class SensorManager {
 
 }  // namespace
 
-HARNESS_EXAMPLE("SRP", "") {
+HARNESS_BYTE("SRP", "") {
   {
     LOG("VIOLATE SRP");
     p::SensorManager mng;

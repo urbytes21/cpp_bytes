@@ -13,10 +13,10 @@
 #include <algorithm>
 #include <unordered_set>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("UnorderedSet", "std::unordered_set: insert, lookup, traverse, buckets, erase") {
+HARNESS_BYTE("UnorderedSet", "std::unordered_set: insert, lookup, traverse, buckets, erase") {
   std::unordered_set<int> values{3, 1, 2, 2};
 
   LOG_SECTION("Insert");

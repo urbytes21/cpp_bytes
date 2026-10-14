@@ -4,7 +4,7 @@
 #include "builder/HouseBuilderFactory.hpp"
 #include "builder/HttpRequest.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::builder;
@@ -53,7 +53,7 @@ void fluent() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Builder",
+HARNESS_BYTE("Builder",
             "step-by-step construction with builders, a director and a fluent "
             "builder") {
   classic();

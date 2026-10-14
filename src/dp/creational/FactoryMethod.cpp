@@ -3,12 +3,12 @@
 #include "factory_method/DebuggerInstaller.hpp"
 #include "factory_method/InstallerFactory.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::factory_method;
 
-HARNESS_EXAMPLE("FactoryMethod",
+HARNESS_BYTE("FactoryMethod",
             "subclasses decide which product a creator makes") {
   for (const std::string_view os : {"linux", "windows", "macos", "unknown"}) {
     LOG_SECTION(os);

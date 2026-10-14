@@ -16,7 +16,7 @@
 #include <string>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -101,7 +101,7 @@ void rvalueReferences() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Reference",
     "lvalue and rvalue references, const& lifetime extension, std::move") {
   basics();

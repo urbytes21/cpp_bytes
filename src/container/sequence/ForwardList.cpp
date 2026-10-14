@@ -13,10 +13,10 @@
 #include <algorithm>
 #include <forward_list>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("ForwardList", "std::forward_list: insert_after, traverse, erase_after, transfer") {
+HARNESS_BYTE("ForwardList", "std::forward_list: insert_after, traverse, erase_after, transfer") {
   std::forward_list<int> values{1, 2, 3};
 
   LOG_SECTION("Insert and access");

@@ -1,6 +1,7 @@
 # API documentation with Doxygen
 
-The framework headers in `src/harness/include/harness/` are documented with `///` comments, and every example is
+Each learning byte is a focused, runnable example defined with `HARNESS_BYTE` from `harness/Byte.h`.
+The framework headers in `src/harness/include/harness/` are documented with `///` comments, and every byte is
 browsable as source. Doxygen turns both into a searchable HTML site: the front page is the project
 [README](../README.md), the guides become "Related Pages", and "Files" lets you read any example
 with cross-linked identifiers.
@@ -40,12 +41,12 @@ it is overwritten on every configure; change `docs/Doxyfile.in` instead.
 Doxygen reads `///`, `//!` and `/** ... */` comments. The lab uses them like this:
 
 ```cpp
-/// Collection of all examples.
+/// Collection of all learning bytes (runnable examples).
 ///
-/// Examples register themselves through HARNESS_EXAMPLE while the program starts.
+/// Bytes register themselves through HARNESS_BYTE while the program starts.
 class Registry {
  public:
-  /// Registers one example.
+  /// Registers one learning byte.
   /// @param file        __FILE__ of the calling source file.
   /// @param name        short name shown in the menu.
   /// @return false when the example was rejected (see errors()).

@@ -1,5 +1,5 @@
 #include <stack>
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -66,7 +66,7 @@ int tail_recursion(int n, int sum_so_far) {
 }
 }  // namespace
 
-HARNESS_EXAMPLE("Recursion", "") {
+HARNESS_BYTE("Recursion", "") {
   LOG_S("sum 0 -> 100 = " << recursion(100));
   LOG_S("sum 0 -> 100 = " << sim_recursion(100));
   LOG_S("sum 0 -> 100 = " << tail_recursion(100, 0));

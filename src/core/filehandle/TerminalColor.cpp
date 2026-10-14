@@ -19,7 +19,7 @@
 #include <string>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -87,7 +87,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("TerminalColor",
+HARNESS_BYTE("TerminalColor",
             "ANSI escape codes: colors, backgrounds and text effects") {
   run();
 }

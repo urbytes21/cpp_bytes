@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -107,7 +107,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "ComparisonOperator",
     "C++20 operator<=> and ==, rewritten comparisons, ordering categories") {
   run();

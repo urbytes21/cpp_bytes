@@ -5,7 +5,7 @@
 #include "flyweight/ImageCache.hpp"
 #include "flyweight/Sprite.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -72,7 +72,7 @@ void with_flyweight() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Flyweight",
+HARNESS_BYTE("Flyweight",
             "share immutable intrinsic state between many small objects") {
   problem::run();
   with_flyweight();

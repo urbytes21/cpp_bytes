@@ -17,7 +17,7 @@
 // Reference: https://www.learncpp.com/cpp-tutorial/virtual-base-classes/
 // -----------------------------------------------------------------------------
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -106,7 +106,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("VirtualBase", "the diamond problem and virtual inheritance") {
+HARNESS_BYTE("VirtualBase", "the diamond problem and virtual inheritance") {
   problem::run();
   virtual_inheritance::run();
 }

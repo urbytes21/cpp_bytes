@@ -21,7 +21,7 @@
 #include <string_view>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -187,7 +187,7 @@ void stringView() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("StdString",
+HARNESS_BYTE("StdString",
             "std::string create/modify/search/convert, std::string_view") {
   create();
   modify();

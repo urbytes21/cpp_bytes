@@ -21,7 +21,7 @@
 #include <type_traits>
 #include <typeinfo>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -168,7 +168,7 @@ void aliasesAndDeduction() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("TypeConversions",
+HARNESS_BYTE("TypeConversions",
             "implicit conversions, the four C++ casts, slicing, aliases, "
             "auto/decltype") {
   implicitConversions();

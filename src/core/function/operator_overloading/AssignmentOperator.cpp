@@ -16,7 +16,7 @@
 #include <string>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -88,7 +88,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("AssignmentOperator",
+HARNESS_BYTE("AssignmentOperator",
             "copy/move assignment, chaining, self-assignment") {
   run();
 }

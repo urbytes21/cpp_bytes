@@ -19,7 +19,7 @@
 #include <string>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -227,7 +227,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("RuleOfThreeFiveZero",
+HARNESS_BYTE("RuleOfThreeFiveZero",
             "which special member functions to write, and when to write none") {
   problem::run();
   rule_of_three::run();

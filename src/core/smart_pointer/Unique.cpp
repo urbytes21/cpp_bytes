@@ -21,7 +21,7 @@
 #include <utility>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -116,7 +116,7 @@ void customDeleter() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Unique",
     "std::unique_ptr: ownership, moves, sinks, arrays, custom deleters") {
   basics();

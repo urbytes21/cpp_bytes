@@ -34,9 +34,14 @@ sanitizer build.
 
 ## Architecture: the example harness
 
+Each runnable example is called a **learning byte**: one focused piece of C++ knowledge in
+cpp-bytes. Use "byte" in learner-facing documentation and `HARNESS_BYTE` from `harness/Byte.h`
+to define one. The C++ API still uses `harness::Example`, `ExampleFlags`, `runExample` and related
+identifiers; CTest retains the `example` label and `example:<id>` test names.
+
 `src/harness/include/harness/` + `src/harness/src/` are a small framework; everything else is examples.
 
-- `HARNESS_EXAMPLE("Name", "description" [, harness::kInteractive]) { ... }` (harness/Example.h) declares a
+- `HARNESS_BYTE("Name", "description" [, harness::kInteractive]) { ... }` (harness/Byte.h) declares a
   file-local function and registers it in `harness::Registry` from a static initializer.
 - The **menu group comes from the file path**: `src/core/smart_pointer/Weak.cpp` becomes the id
   `core/smart_pointer/Weak`. `CPPBYTES_SOURCE_DIR` (a compile definition) turns `__FILE__` into a
@@ -53,7 +58,7 @@ sanitizer build.
 
 ## Drafts
 
-`HARNESS_EXAMPLE(name, description, harness::kDraft)` marks a scaffold: the header comment lists what the
+`HARNESS_BYTE(name, description, harness::kDraft)` marks a scaffold: the header comment lists what the
 example should teach, `outline()` prints that list, and the menu shows `[draft]`. They still build
 and run as ctest smoke tests. `docs/cpp-standards-coverage.md` is the audit of C++11 - C++23
 against the lab and tracks every open draft; update it (and the folder README) when a draft is
@@ -91,7 +96,7 @@ git ls-files '*.cpp' '*.h' | xargs clang-format -i
 clang-tidy -p build $(git ls-files 'src/*.cpp')     # configured by .clang-tidy, not enforced in CI
 ```
 
-- `-I src/harness/include` is required, otherwise cppcheck cannot expand `HARNESS_EXAMPLE` and reports syntax
+- `-I src/harness/include` is required, otherwise cppcheck cannot expand `HARNESS_BYTE` and reports syntax
   errors. Intentional findings (teaching demos) are listed in `.cppcheck-suppressions`; note that a
   line containing only `#` breaks that file.
 - `.clang-format` is Google-based with `Standard: c++20`. Do not set it back to `c++11`: the

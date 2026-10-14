@@ -1,6 +1,8 @@
-# Adding examples
+# Adding a learning byte
 
-The lab is built so that adding an example takes one file and no build-system changes.
+A **learning byte** is a small, runnable example that teaches one focused C++ topic. Each byte adds
+another piece of knowledge to cpp-bytes. Define it with `HARNESS_BYTE` from `harness/Byte.h`; the
+harness registers it for the menu and command line.
 
 ## 1. The quick way
 
@@ -16,7 +18,7 @@ cmake --build build
 The script creates `src/core/utils/Span.cpp` from a template. Edit it and rebuild. The build finds
 the new file on its own (CMake globs with `CONFIGURE_DEPENDS`).
 
-## 2. Anatomy of an example
+## 2. Anatomy of a byte
 
 ```cpp
 // -----------------------------------------------------------------------------
@@ -34,8 +36,8 @@ the new file on its own (CMake globs with `CONFIGURE_DEPENDS`).
 #include <span>
 #include <vector>
 
-#include "harness/Example.h"   // HARNESS_EXAMPLE
-#include "harness/Logger.h"    // LOG, LOG_S, LOG_FUNC, LOG_SECTION
+#include "harness/Byte.h"    // HARNESS_BYTE
+#include "harness/Logger.h"  // LOG, LOG_S, LOG_FUNC, LOG_SECTION
 
 namespace {  // everything file-local: no name clashes with other examples
 
@@ -56,15 +58,18 @@ void basics() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Span", "std::span: a view over contiguous memory") {
+HARNESS_BYTE("Span", "std::span: a view over contiguous memory") {
   basics();
 }
 ```
 
-### HARNESS_EXAMPLE
+### HARNESS_BYTE
+
+This macro defines and registers one learning byte. Its body contains the code to run when a
+learner selects that byte.
 
 ```cpp
-HARNESS_EXAMPLE(name, description [, flags]) { body }
+HARNESS_BYTE(name, description [, flags]) { body }
 ```
 
 | Part          | Meaning                                                                           |
@@ -115,16 +120,16 @@ print only the message.
   in the same commit that writes the code. The open ones are listed in
   [cpp-standards-coverage.md](cpp-standards-coverage.md).
 
-## 4. Testing your example
+## 4. Testing your byte
 
 ```bash
 cmake --build build
 ctest --test-dir build -R example:core/utils/Span --output-on-failure
 ```
 
-Every non-interactive example automatically becomes a ctest smoke test named `example:<id>`. The
-test fails if the example throws an uncaught exception. It also fails under the sanitizer build
-if the example leaks memory or executes undefined behavior:
+Smoke tests use the existing CTest label `example` and test names `example:<id>` for learning bytes.
+The test fails if the byte throws an uncaught exception. It also fails under the sanitizer build
+if the byte leaks memory or executes undefined behavior:
 
 ```bash
 cmake -S . -B build-asan -DCPPBYTES_ENABLE_SANITIZERS=ON
@@ -147,6 +152,6 @@ To start a new module such as `src/algorithms/`:
 
 ## 6. Standalone programs
 
-Programs with their own `main()` do not use `HARNESS_EXAMPLE`: GUI apps, plugins, and firmware. Give
+Programs with their own `main()` do not use `HARNESS_BYTE`: GUI apps, plugins, and firmware. Give
 them their own `CMakeLists.txt`, as in `src/ap` and `src/demo`, and add them with
 `add_subdirectory()` in `src/CMakeLists.txt`.

@@ -13,10 +13,10 @@
 #include <ios>
 #include <stack>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("Stack", "std::stack: insert, access, pop, traverse") {
+HARNESS_BYTE("Stack", "std::stack: insert, access, pop, traverse") {
   std::stack<int> values;
 
   auto traversal = [](const std::stack<int>& stack) {

@@ -3,7 +3,7 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom.
+// demonstrations and drop `harness::kDraft` from HARNESS_BYTE at the bottom.
 //
 // Planned content:
 //   - [[nodiscard]] on a function and on a type, with a reason string (C++20)
@@ -18,7 +18,7 @@
 #include <array>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -46,7 +46,7 @@ void outline() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Attributes",
+HARNESS_BYTE("Attributes",
             "[[nodiscard]], [[maybe_unused]], [[fallthrough]], [[deprecated]], "
             "[[likely]], [[assume]]",
             harness::kDraft) {

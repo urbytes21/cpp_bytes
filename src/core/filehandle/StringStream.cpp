@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -80,7 +80,7 @@ void conversions() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("StringStream",
+HARNESS_BYTE("StringStream",
             "build and parse strings with ostringstream/istringstream") {
   building();
   parsing();

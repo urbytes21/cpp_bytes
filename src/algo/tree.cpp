@@ -2,7 +2,7 @@
 #include <queue>
 #include <sstream>
 #include <stack>
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -145,7 +145,7 @@ void clean_bst(TreeNode* node) {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Tree", "") {
+HARNESS_BYTE("Tree", "") {
   LOG_SECTION("DST - Tree");
 
   /**

@@ -20,10 +20,10 @@
 #include <exception>
 
 #include "TCPServer.h"
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("SimpleTCPServer",
+HARNESS_BYTE("SimpleTCPServer",
             "echo server on 127.0.0.1:8080, one client at a time (telnet "
             "localhost 8080)",
             harness::kInteractive) {

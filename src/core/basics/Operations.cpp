@@ -15,7 +15,7 @@
 #include <bitset>
 #include <cstdint>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -103,7 +103,7 @@ void bitwise() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Operations",
+HARNESS_BYTE("Operations",
             "arithmetic, logical (short-circuit) and bitwise operators") {
   arithmetic();
   logical();

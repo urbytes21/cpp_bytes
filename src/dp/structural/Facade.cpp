@@ -4,7 +4,7 @@
 #include "facade/RequestFacade.hpp"
 #include "facade/Subsystem.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::facade;
@@ -45,7 +45,7 @@ void with_facade() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Facade",
+HARNESS_BYTE("Facade",
             "one simple entry point in front of a complex subsystem") {
   problem();
   with_facade();

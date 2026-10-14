@@ -15,7 +15,7 @@
 #include <string>
 #include <thread>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -81,7 +81,7 @@ void threadLocalStorage() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "SharingData",
     "passing arguments to threads: copies, std::ref, captures, thread_local") {
   arguments();

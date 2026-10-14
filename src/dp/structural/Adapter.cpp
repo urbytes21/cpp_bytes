@@ -4,7 +4,7 @@
 #include "adapter/PaymentProcessor.hpp"
 #include "adapter/Target.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::adapter;
@@ -43,7 +43,7 @@ void payments() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Adapter",
+HARNESS_BYTE("Adapter",
             "make an incompatible class fit the interface the client expects") {
   basic();
   payments();

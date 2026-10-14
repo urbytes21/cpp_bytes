@@ -17,7 +17,7 @@
 #include <ostream>
 #include <sstream>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -135,7 +135,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Friend",
+HARNESS_BYTE("Friend",
             "friend functions, friend member functions and friend classes") {
   non_member::run();
   friend_member::run();

@@ -17,7 +17,7 @@
 
 #include <memory>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -102,7 +102,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Binding",
+HARNESS_BYTE("Binding",
             "early (static) vs late (virtual) binding, hiding vs overriding") {
   early_binding::run();
   late_binding::run();

@@ -19,7 +19,7 @@
 #include <regex>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -89,7 +89,7 @@ void replacing() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Regex",
     "regex_match, regex_search, capture groups, iterators and regex_replace") {
   searching();

@@ -3,12 +3,12 @@
 #include "strategy/Document.hpp"
 #include "strategy/ExportStrategy.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::strategy;
 
-HARNESS_EXAMPLE("Strategy", "") {
+HARNESS_BYTE("Strategy", "") {
   LOG_SECTION("Swapping strategy objects at run time");
 
   Document report{"quarterly report"};

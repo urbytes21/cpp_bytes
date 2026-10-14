@@ -1,13 +1,17 @@
 # cpp-bytes
 
-Learn C++ one example at a time.
+Learn C++ one byte at a time.
 
-A C/C++ learning lab: ~100 small, runnable examples of modern C++ (C++20), design patterns,
+A C/C++ learning lab: ~100 small, runnable learning bytes covering modern C++ (C++20), design patterns,
 concurrency, sockets and embedded basics - built with CMake, GoogleTest, cppcheck and lcov, with
 Docker and GitHub Actions for CI/CD.
 
-Every example lives in one file, explains itself in a header comment, and can be run on its own.
-New to the material? Follow the [learning path](docs/learning-path.md). Examples marked `[draft]`
+Each runnable example is a **learning byte**: one focused piece of C++ knowledge. Together, these
+bytes make up **cpp-bytes**. Define a byte with `HARNESS_BYTE` from `harness/Byte.h`; the harness
+registers it and makes it available through the menu and command line.
+
+Every byte lives in one file, explains itself in a header comment, and can be run on its own.
+New to the material? Follow the [learning path](docs/learning-path.md). Bytes marked `[draft]`
 are scaffolds waiting to be written - [docs/cpp-standards-coverage.md](docs/cpp-standards-coverage.md)
 lists what C++11 - C++23 features the lab covers and which ones are still open.
 
@@ -41,14 +45,14 @@ cmake --build build/debug --target scratch_debug
 ./build/debug/bin/scratch_debug
 ```
 
-The scratch target is excluded from normal builds and does not link the lab examples.
+The scratch target is excluded from normal builds and does not link the learning bytes.
 
 **Project hierarchy**
 
 ```
 src/
-  harness/     example infrastructure
-    include/harness/  public API: HARNESS_EXAMPLE, LOG..., registry, menu, runner
+  harness/     infrastructure for registering and running learning bytes
+    include/harness/  public API: HARNESS_BYTE, LOG..., registry, menu, runner
     src/       implementation
   main.cpp     entry point: command line and menu
   core/        C++ language and standard library examples (incl. templates)
@@ -65,7 +69,7 @@ scripts/       build, coverage and scaffolding scripts
 ```
 
 ---
-## 2. Using the lab
+## 2. Exploring the bytes
 
 ### 2.1. Interactive menu
 
@@ -112,17 +116,17 @@ Type lines to have them echoed, `Q` to disconnect, `SHUTDOWN` to stop the server
 `socket/simple_tcp/LoopbackEcho` shows the same client/server exchange inside one process.
 
 ---
-## 3. Adding an example
+## 3. Adding a byte
 
 ```bash
 ./scripts/new_example.sh core/utils Span "std::span: a view over contiguous memory"
 cmake --build build && ./build/bin/cpp_bytes --run core/utils/Span
 ```
 
-By hand, a complete example is:
+By hand, a complete byte is:
 
 ```cpp
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -132,7 +136,7 @@ void demo() {
 }
 }  // namespace
 
-HARNESS_EXAMPLE("Span", "std::span: a view over contiguous memory") { demo(); }
+HARNESS_BYTE("Span", "std::span: a view over contiguous memory") { demo(); }
 ```
 
 No CMake edit is needed: every `.cpp` in a module folder is compiled, and the menu group comes
@@ -207,7 +211,7 @@ valgrind --leak-check=full ./build/bin/cpp_bytes --plain --run-all core/class
 ## 7. Static analysis, formatting and coverage
 
 ```bash
-# cppcheck (-I src/harness/include is required so the HARNESS_EXAMPLE macro can be expanded)
+# cppcheck (-I src/harness/include is required so the HARNESS_BYTE macro can be expanded)
 cppcheck --enable=warning,style,performance,portability --inconclusive --inline-suppr --quiet \
          --error-exitcode=1 -I src/harness/include --suppressions-list=.cppcheck-suppressions ./src
 
@@ -286,8 +290,8 @@ docker push DOCKER_USERNAME/cpp-bytes
 | `gtkmm-4.0 not found` | `sudo apt install libgtkmm-4.0-dev`, or configure with `-DCPPBYTES_BUILD_GUI=OFF` |
 | FetchContent cannot download GoogleTest | configure with `-DCPPBYTES_BUILD_TESTS=OFF` |
 | `Does not match the generator used previously` | delete the `build/` directory and configure again |
-| `registry error: duplicate example id ...` | two `HARNESS_EXAMPLE` names collide in one folder |
-| cppcheck reports `syntax error` on `HARNESS_EXAMPLE` | add `-I src/harness/include` so the macro can be expanded |
+| `registry error: duplicate example id ...` | two `HARNESS_BYTE` names collide in one folder |
+| cppcheck reports `syntax error` on `HARNESS_BYTE` | add `-I src/harness/include` so the macro can be expanded |
 | `push access denied` when pushing the image | `docker login` first |
 
 ---

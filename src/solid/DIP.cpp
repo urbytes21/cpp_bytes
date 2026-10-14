@@ -1,4 +1,4 @@
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -55,7 +55,7 @@ void Switch::toggle(bool on) {
 
 }  // namespace
 
-HARNESS_EXAMPLE("DIP", "") {
+HARNESS_BYTE("DIP", "") {
   {
     LOG("VIOLATE DIP");
     p::Switch bad_switch;

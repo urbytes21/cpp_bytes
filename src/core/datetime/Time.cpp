@@ -16,7 +16,7 @@
 #include <ctime>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -78,7 +78,7 @@ void chronoCalendar() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Time",
+HARNESS_BYTE("Time",
             "<ctime> timestamps and strftime, <chrono> calendar dates") {
   cTime();
   chronoCalendar();

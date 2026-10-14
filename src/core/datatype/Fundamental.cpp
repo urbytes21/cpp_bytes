@@ -18,7 +18,7 @@
 #include <iomanip>
 #include <limits>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -112,7 +112,7 @@ void voidAndNullptr() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Fundamental",
     "bool, character, integer and floating-point types, sizes and limits") {
   booleans();

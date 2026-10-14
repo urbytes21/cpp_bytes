@@ -1,12 +1,12 @@
 #include "chain_of_responsibility/HandlerFactory.hpp"
 #include "chain_of_responsibility/Request.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::chain_of_responsibility;
 
-HARNESS_EXAMPLE("ChainOfResponsibility",
+HARNESS_BYTE("ChainOfResponsibility",
             "pass a request along handlers that handle, forward or stop it") {
   LOG_SECTION("Building the chain: auth -> log -> GET -> POST");
 

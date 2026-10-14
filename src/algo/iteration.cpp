@@ -1,4 +1,4 @@
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -58,7 +58,7 @@ int count_register(int n) {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Iteration", "") {
+HARNESS_BYTE("Iteration", "") {
   LOG_S("sum 0 -> 100 = " << for_loop(10));
   LOG_S("sum 0 -> 100 = " << while_loop(10));
   LOG_S("Traversal " << nested_loop(4));

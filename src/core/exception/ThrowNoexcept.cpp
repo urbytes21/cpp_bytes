@@ -20,7 +20,7 @@
 #include <utility>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -111,7 +111,7 @@ void moveIfNoexcept() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("ThrowNoexcept",
+HARNESS_BYTE("ThrowNoexcept",
             "noexcept specifier/operator, std::terminate, noexcept moves in "
             "std::vector") {
   noexceptOperator();

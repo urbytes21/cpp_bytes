@@ -17,7 +17,7 @@
 
 #include <cstddef>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -122,7 +122,7 @@ void functionsAndParameters() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Pointer",
+HARNESS_BYTE("Pointer",
             "address-of, dereference, const pointers, arithmetic, void*, "
             "function pointers") {
   basics();

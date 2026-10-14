@@ -21,7 +21,7 @@
 #include <cstdlib>
 #include <cstring>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -153,7 +153,7 @@ void convert() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "CString",
     "C strings: strlen vs sizeof, copy, concatenate, compare, strtok, strtod") {
   create();

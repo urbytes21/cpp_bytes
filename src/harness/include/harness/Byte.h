@@ -1,11 +1,12 @@
 #pragma once
 
 // -----------------------------------------------------------------------------
-// HARNESS_EXAMPLE: define and register a runnable example.
+// HARNESS_BYTE: define and register a learning byte (a runnable example).
+// Each byte teaches one focused topic; together they make up cpp-bytes.
 //
 // Example:
 //
-//   HARNESS_EXAMPLE("Hello", "Prints a greeting") {
+//   HARNESS_BYTE("Hello", "Prints a greeting") {
 //     LOG("Hello from the harness");
 //   }
 //
@@ -41,12 +42,11 @@ constexpr unsigned flags(unsigned value) noexcept {
 #define HARNESS_DETAIL_CONCAT_IMPL(a, b) a##b
 #define HARNESS_DETAIL_CONCAT(a, b) HARNESS_DETAIL_CONCAT_IMPL(a, b)
 
-#define HARNESS_EXAMPLE(name, description, ...)                                \
-  HARNESS_DETAIL_EXAMPLE(HARNESS_DETAIL_CONCAT(harness_example_, __COUNTER__), \
-                         name, description,                                    \
-                         ::harness::detail::flags(__VA_ARGS__))
+#define HARNESS_BYTE(name, description, ...)                                   \
+  HARNESS_DETAIL_BYTE(HARNESS_DETAIL_CONCAT(harness_byte_, __COUNTER__), name, \
+                      description, ::harness::detail::flags(__VA_ARGS__))
 
-#define HARNESS_DETAIL_EXAMPLE(function, name, description, flags)         \
+#define HARNESS_DETAIL_BYTE(function, name, description, flags)            \
   static void function();                                                  \
   [[maybe_unused]] static const bool HARNESS_DETAIL_CONCAT(function,       \
                                                            _registered) =  \

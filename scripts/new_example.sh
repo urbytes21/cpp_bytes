@@ -60,7 +60,7 @@ cat > "$file" <<EOF
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop \`harness::kDraft\` from HARNESS_EXAMPLE at the bottom.
+// demonstrations and drop \`harness::kDraft\` from HARNESS_BYTE at the bottom.
 //
 // Planned content:
 //   - ...
@@ -72,7 +72,7 @@ cat > "$file" <<EOF
 #include <array>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -95,7 +95,7 @@ void outline() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("${name}", "${description}", harness::kDraft) {
+HARNESS_BYTE("${name}", "${description}", harness::kDraft) {
   outline();
 }
 EOF
@@ -113,7 +113,7 @@ cat > "$file" <<EOF
 // Reference: https://en.cppreference.com/w/cpp
 // -----------------------------------------------------------------------------
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -126,7 +126,7 @@ void basics() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("${name}", "${description}") {
+HARNESS_BYTE("${name}", "${description}") {
   basics();
 }
 EOF

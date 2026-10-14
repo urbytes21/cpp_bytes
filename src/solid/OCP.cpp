@@ -1,5 +1,5 @@
 #include <optional>
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -79,7 +79,7 @@ void sample_and_report(TemperatureSource& source) {
 
 }  // namespace
 
-HARNESS_EXAMPLE("OCP", "") {
+HARNESS_BYTE("OCP", "") {
   {
     LOG("VIOLATE OCP");
     p::read_temperature(p::Kind::kLocal);

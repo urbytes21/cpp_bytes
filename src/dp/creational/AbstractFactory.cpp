@@ -4,12 +4,12 @@
 #include "abstract_factory/ToolchainFactory.hpp"
 #include "abstract_factory/ToolchainFactoryProvider.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::abstract_factory;
 
-HARNESS_EXAMPLE("AbstractFactory",
+HARNESS_BYTE("AbstractFactory",
             "create families of related products that always match") {
 
   auto install_toolchain = [](const ToolchainFactory& factory) {

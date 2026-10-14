@@ -28,7 +28,7 @@
 #include <cxxabi.h>
 #endif
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -149,7 +149,7 @@ void concepts() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("TypeTraits",
+HARNESS_BYTE("TypeTraits",
             "type traits, detection idiom, enable_if and C++20 concepts") {
   standardTraits();
   sfinae();

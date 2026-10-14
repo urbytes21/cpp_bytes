@@ -19,7 +19,7 @@
 #include <stdexcept>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -105,7 +105,7 @@ void nestedExceptions() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "BasicHandle",
     "try/catch/throw, custom exceptions, catch order, rethrow, nesting") {
   catchOrder();

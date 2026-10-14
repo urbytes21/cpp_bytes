@@ -25,7 +25,7 @@
 #include <utility>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -137,7 +137,7 @@ void genericAndClosures() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Lambda",
+HARNESS_BYTE("Lambda",
             "lambda syntax, captures, mutable, generic lambdas and closures") {
   withAlgorithms();
   captures();

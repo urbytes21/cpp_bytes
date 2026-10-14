@@ -18,7 +18,7 @@
 #include <cstddef>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -114,7 +114,7 @@ void mutableAndVolatile() {
 
 #undef HARNESS_GRAVITY_MACRO
 
-HARNESS_EXAMPLE("TypeQualifier",
+HARNESS_BYTE("TypeQualifier",
             "const, constexpr, consteval, constinit, mutable, volatile") {
   constVariables();
   compileTimeConstants();

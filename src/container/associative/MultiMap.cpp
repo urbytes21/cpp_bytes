@@ -13,10 +13,10 @@
 #include <map>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("MultiMap", "std::multimap: duplicate keys, lookup, traverse, erase") {
+HARNESS_BYTE("MultiMap", "std::multimap: duplicate keys, lookup, traverse, erase") {
   std::multimap<std::string, int> inventory{{"apple", 5}, {"banana", 2}};
 
   LOG_SECTION("Insert duplicate keys");

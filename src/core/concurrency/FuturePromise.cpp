@@ -23,7 +23,7 @@
 #include <thread>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -106,7 +106,7 @@ void exceptionExample() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("FuturePromise",
+HARNESS_BYTE("FuturePromise",
             "std::async, std::promise, std::packaged_task and exceptions") {
   asyncExample();
   promiseExample();

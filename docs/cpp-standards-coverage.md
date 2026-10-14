@@ -1,6 +1,7 @@
 # Standard coverage: C++11 -> C++23
 
-What the lab already teaches, and what is still missing. The checklist follows the feature lists of
+What the learning bytes already teach, and what is still missing. Each byte is a focused, runnable
+example; together they build cpp-bytes. The checklist follows the feature lists of
 each standard, cross-checked against the syllabus of
 [federico-busato/Modern-CPP-Programming](https://github.com/federico-busato/Modern-CPP-Programming)
 (chapters 3-22 map onto the `core/` modules, 26-27 onto `dp/`).
@@ -158,7 +159,7 @@ already shown elsewhere (see [src/dp/idiom/README.md](../src/dp/idiom/README.md)
 1. Run it: `./build/bin/cpp_bytes --run core/utils/Expected` - it prints its own outline.
 2. Open the file, replace `outline()` with real demonstrations (keep helpers in the anonymous
    namespace, structure the output with `LOG_SECTION`).
-3. Remove `harness::kDraft` from `HARNESS_EXAMPLE` and update the table in the folder's `README.md`.
+3. Remove `harness::kDraft` from `HARNESS_BYTE` and update the table in the folder's `README.md`.
 4. `cmake --build build && ctest --test-dir build -R "example:core/utils/Expected"`.
 
 Conventions and the full checklist: [adding-examples.md](adding-examples.md).

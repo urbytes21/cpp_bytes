@@ -1,11 +1,14 @@
 # cpp-bytes Docs
 
-Every folder below `src/` is a group in the lab's menu. The README in each folder explains the
-topic, and the examples next to it show it in code. Run any example with
+In cpp-bytes, each focused, runnable example is a **learning byte**. Collecting these small pieces
+of C++ knowledge is the idea behind the project's name: learn C++ one byte at a time.
+
+The menu groups bytes by their topic folders below `src/`. The README in each folder explains the
+topic, and the bytes next to it show it in code. Run any byte with
 `./build/bin/cpp_bytes --run <id>`, or browse them with the interactive menu.
 
-- [Learning path](learning-path.md): a suggested order through the examples
-- [Adding examples](adding-examples.md): how the lab works and how to add your own examples
+- [Learning path](learning-path.md): a suggested order through the bytes
+- [Adding a byte](adding-examples.md): define your own learning byte with `HARNESS_BYTE`
 - [API documentation](doxygen.md): generating the Doxygen site and publishing it to Pages or the wiki
 - [Standard coverage](cpp-standards-coverage.md): what the lab shows of C++11 - C++23, and what is still a draft
 

@@ -3,7 +3,7 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom.
+// demonstrations and drop `harness::kDraft` from HARNESS_BYTE at the bottom.
 //
 // Planned content:
 //   - std::any holds one value of any copyable type, with its type_info
@@ -18,7 +18,7 @@
 #include <array>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -44,7 +44,7 @@ void outline() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Any",
+HARNESS_BYTE("Any",
             "type-erased storage for a single value of any type, and when "
             "variant or optional fit better",
             harness::kDraft) {

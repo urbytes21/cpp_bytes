@@ -16,7 +16,7 @@
 #include <cstdint>
 #include <thread>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -66,7 +66,7 @@ void measureWork() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Timing",
     "std::chrono clocks, durations, literals and measuring elapsed time") {
   durations();

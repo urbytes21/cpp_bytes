@@ -20,7 +20,7 @@
 #include <sstream>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -94,7 +94,7 @@ void customType() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "StringFormatting",
     "std::format, concatenation, ostringstream, snprintf, custom formatters") {
   stdFormat();

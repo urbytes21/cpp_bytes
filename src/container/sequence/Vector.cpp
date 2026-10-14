@@ -13,10 +13,10 @@
 #include <algorithm>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("Vector", "std::vector: access, capacity, insert, traverse, erase") {
+HARNESS_BYTE("Vector", "std::vector: access, capacity, insert, traverse, erase") {
   std::vector<int> values{1, 2, 3};
 
   LOG_SECTION("Size and capacity");

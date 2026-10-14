@@ -8,7 +8,7 @@
 # the end of the Checks list, although they stay valuable in production code
 # (note: the Checks list is a YAML folded scalar, so it cannot hold comments):
 #
-#   -misc-use-anonymous-namespace                 HARNESS_EXAMPLE declares a static function
+#   -misc-use-anonymous-namespace                 HARNESS_BYTE declares a static function
 #   -readability-convert-member-functions-to-static
 #   -performance-unnecessary-copy-initialization  copies are made on purpose
 #   -performance-unnecessary-value-param          pass-by-value is demonstrated

@@ -16,7 +16,7 @@
 #include <cstdint>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -106,7 +106,7 @@ void padding() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Struct",
+HARNESS_BYTE("Struct",
             "structs: initialization, passing, structured bindings, padding") {
   usage();
   padding();

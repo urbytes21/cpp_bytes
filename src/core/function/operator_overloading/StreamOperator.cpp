@@ -20,7 +20,7 @@
 #include <ostream>
 #include <sstream>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -80,7 +80,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("StreamOperator",
+HARNESS_BYTE("StreamOperator",
             "operator<< and operator>> for a custom type, input validation") {
   run();
 }

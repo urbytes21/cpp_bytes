@@ -18,7 +18,7 @@
 #include <memory>
 #include <new>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -96,7 +96,7 @@ void nothrowNew() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "AllocationOperator",
     "class-specific operator new/delete, new[]/delete[], placement new") {
   singleObject();

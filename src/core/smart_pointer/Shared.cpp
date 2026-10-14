@@ -19,7 +19,7 @@
 #include <string>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -115,7 +115,7 @@ void customDeleter() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Shared",
     "std::shared_ptr: reference counting, const sharing, shared_from_this") {
   sharedOwnership();

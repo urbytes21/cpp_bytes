@@ -22,7 +22,7 @@
 #include <sstream>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -108,7 +108,7 @@ void stdFormat() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("OutputFormatting",
+HARNESS_BYTE("OutputFormatting",
             "iomanip flags and manipulators, sticky state, std::format") {
   flags();
   numberBases();

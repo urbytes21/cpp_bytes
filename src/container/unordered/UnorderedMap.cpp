@@ -19,10 +19,10 @@
 #include <string>
 #include <unordered_map>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_EXAMPLE("UnorderedMap",
+HARNESS_BYTE("UnorderedMap",
             "std::unordered_map: insert, update, lookup, iterate, erase") {
 
   /// @brief Init

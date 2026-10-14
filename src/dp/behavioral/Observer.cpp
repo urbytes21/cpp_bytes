@@ -3,7 +3,7 @@
 #include "observer/Event.hpp"
 #include "observer/ListenerFactory.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::observer;
@@ -49,7 +49,7 @@ void callback() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Observer",
     "publish/subscribe with listener interfaces or std::function callbacks") {
   classic();

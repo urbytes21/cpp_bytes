@@ -1,4 +1,4 @@
-// #include "harness/Example.h"
+// #include "harness/Byte.h"
 // #include "harness/Logger.h"
 
 // namespace {
@@ -47,6 +47,6 @@
 
 // }  // namespace
 
-// HARNESS_EXAMPLE("Hash Algorithm", "Hash") {
+// HARNESS_BYTE("Hash Algorithm", "Hash") {
 //   basics_bash();
 // }

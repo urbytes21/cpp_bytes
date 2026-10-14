@@ -16,7 +16,7 @@
 
 #include <memory>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -143,7 +143,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("ShallowDeepCopying",
+HARNESS_BYTE("ShallowDeepCopying",
             "why copying a pointer member is not copying the data") {
   shallow::run();
   deep::run();

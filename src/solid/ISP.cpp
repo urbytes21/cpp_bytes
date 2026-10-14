@@ -1,4 +1,4 @@
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -107,7 +107,7 @@ void dump_first_byte(ReadableStorage& storage) {
 
 }  // namespace
 
-HARNESS_EXAMPLE("ISP", "") {
+HARNESS_BYTE("ISP", "") {
   {
     LOG("VIOLATE ISP");
     p::RomStorage rom;

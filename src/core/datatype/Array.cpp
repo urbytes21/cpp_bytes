@@ -17,7 +17,7 @@
 #include <span>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -83,7 +83,7 @@ void multidimensional() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Array",
     "C arrays: initialization, decay to pointers, std::size, std::span") {
   initialization();

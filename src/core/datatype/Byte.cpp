@@ -3,7 +3,7 @@
 //
 // DRAFT - a scaffold, not a finished example: it says what this topic should
 // show, but the code is not written yet. Replace outline() with real
-// demonstrations and drop `harness::kDraft` from HARNESS_EXAMPLE at the bottom.
+// demonstrations and drop `harness::kDraft` from HARNESS_BYTE at the bottom.
 //
 // Planned content:
 //   - std::byte is not a number: no arithmetic, only bitwise operators
@@ -18,7 +18,7 @@
 #include <array>
 #include <string_view>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -44,7 +44,7 @@ void outline() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Byte", "std::byte as raw memory, versus char and unsigned char",
+HARNESS_BYTE("Byte", "std::byte as raw memory, versus char and unsigned char",
             harness::kDraft) {
   outline();
 }

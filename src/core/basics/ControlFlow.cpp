@@ -14,7 +14,7 @@
 #include <random>
 #include <stdexcept>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -136,7 +136,7 @@ void exceptionsAndHalts() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("ControlFlow", "if/switch, loops, break/continue/goto, halts") {
+HARNESS_BYTE("ControlFlow", "if/switch, loops, break/continue/goto, halts") {
   conditionals();
   loops();
   jumps();

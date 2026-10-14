@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -128,7 +128,7 @@ void aggregateInitialization() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Initialization",
+HARNESS_BYTE("Initialization",
             "default, value, direct, copy, list and aggregate initialization") {
   defaultInitialization();
   valueInitialization();

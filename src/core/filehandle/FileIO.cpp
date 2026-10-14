@@ -18,7 +18,7 @@
 #include <fstream>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -95,6 +95,6 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("FileIO", "write, append and read text files with fstream") {
+HARNESS_BYTE("FileIO", "write, append and read text files with fstream") {
   run();
 }

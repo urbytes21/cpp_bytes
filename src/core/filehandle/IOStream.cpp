@@ -18,7 +18,7 @@
 #include <sstream>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -75,7 +75,7 @@ void validation() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "IOStream",
     "cout/cerr/clog, redirecting cin, stream states and input validation") {
   standardStreams();

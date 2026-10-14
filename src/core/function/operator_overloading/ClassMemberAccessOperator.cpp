@@ -14,7 +14,7 @@
 #include <string>
 #include <utility>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -91,7 +91,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("ClassMemberAccessOperator",
+HARNESS_BYTE("ClassMemberAccessOperator",
             "operator-> and operator* for smart pointers and proxies") {
   run();
 }

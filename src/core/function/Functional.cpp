@@ -18,7 +18,7 @@
 #include <map>
 #include <string>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -118,7 +118,7 @@ void callbackRegistry() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "Functional",
     "std::function, function objects, std::bind, std::invoke, callbacks") {
   holdingCallables();

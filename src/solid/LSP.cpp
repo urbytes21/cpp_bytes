@@ -1,6 +1,6 @@
 #include <cassert>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -82,7 +82,7 @@ class Square final : public Shape {
 }  // namespace s
 }  // namespace
 
-HARNESS_EXAMPLE("LSP", "") {
+HARNESS_BYTE("LSP", "") {
   {
     LOG("VIOLATE LSP");
     auto set_and_verify = [](p::Rectangle& r) {

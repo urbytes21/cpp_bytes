@@ -13,7 +13,7 @@
 // Reference: https://en.cppreference.com/w/cpp/language/cast_operator
 // -----------------------------------------------------------------------------
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -73,7 +73,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "TypeCast",
     "implicit and explicit conversion operators, explicit operator bool") {
   run();

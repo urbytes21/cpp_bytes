@@ -17,7 +17,7 @@
 // -----------------------------------------------------------------------------
 
 #include "External.h"
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 // Declaration of the only externally visible function of Internal.cpp.
@@ -52,7 +52,7 @@ void externalLinkage() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Linkage",
+HARNESS_BYTE("Linkage",
             "internal vs external linkage across translation units") {
   internalLinkage();
   externalLinkage();

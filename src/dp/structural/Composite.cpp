@@ -3,7 +3,7 @@
 #include "composite/Node.hpp"
 #include "composite/Shortcut.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::composite;
@@ -17,7 +17,7 @@ void report(const Node& node) {
 
 }  // namespace
 
-HARNESS_EXAMPLE("Composite",
+HARNESS_BYTE("Composite",
             "tree structures where leaves and groups share one interface") {
   LOG_SECTION("Building a tree");
 

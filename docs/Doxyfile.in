@@ -10,7 +10,7 @@
 # --- Project identity ------------------------------------------------------
 PROJECT_NAME           = "@PROJECT_NAME@"
 PROJECT_NUMBER         = "@PROJECT_VERSION@"
-PROJECT_BRIEF          = "A C++20 learning lab: ~100 runnable, self-contained examples"
+PROJECT_BRIEF          = "Learn C++ one byte at a time: small, runnable learning bytes"
 OUTPUT_DIRECTORY       = "@DOXYGEN_OUTPUT_DIRECTORY@"
 OUTPUT_LANGUAGE        = English
 
@@ -54,7 +54,7 @@ SORT_MEMBER_DOCS       = NO
 SORT_BRIEF_DOCS        = NO
 
 # --- Preprocessing ---------------------------------------------------------
-# HARNESS_EXAMPLE(...) { ... } expands to a function definition. Doxygen skips
+# HARNESS_BYTE(...) { ... } expands to a function definition. Doxygen skips
 # function-like macros by default (SKIP_FUNCTION_MACROS), which is what we
 # want: the example body is shown in the source browser, not as an API entry.
 ENABLE_PREPROCESSING   = YES

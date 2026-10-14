@@ -19,7 +19,7 @@
 
 #include "TCPClient.h"
 #include "TCPServer.h"
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -59,7 +59,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("LoopbackEcho",
+HARNESS_BYTE("LoopbackEcho",
             "TCP server thread and client in one process over 127.0.0.1") {
   run();
 }

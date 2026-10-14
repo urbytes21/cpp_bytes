@@ -1,5 +1,5 @@
 #include <string>
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -53,6 +53,6 @@ void raw_linkedlist() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("LinkedList", "") {
+HARNESS_BYTE("LinkedList", "") {
   raw_linkedlist();
 }

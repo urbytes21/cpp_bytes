@@ -17,7 +17,7 @@
 #include <string>
 
 #include "TCPClient.h"
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -49,7 +49,7 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("SimpleTCPClient",
+HARNESS_BYTE("SimpleTCPClient",
             "type lines and send them to the echo server on 127.0.0.1:8080",
             harness::kInteractive) {
   try {

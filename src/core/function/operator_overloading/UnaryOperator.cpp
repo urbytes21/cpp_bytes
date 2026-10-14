@@ -15,7 +15,7 @@
 #include <bitset>
 #include <cstdint>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
@@ -67,6 +67,6 @@ void run() {
 
 }  // namespace
 
-HARNESS_EXAMPLE("UnaryOperator", "overload unary -, +, ! and ~") {
+HARNESS_BYTE("UnaryOperator", "overload unary -, +, ! and ~") {
   run();
 }

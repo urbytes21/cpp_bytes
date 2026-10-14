@@ -29,7 +29,7 @@
 #include <cstring>
 #include <exception>
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace net {
@@ -100,7 +100,7 @@ void MultiTCPServer::disconnectAllClients() {
 
 }  // namespace net
 
-HARNESS_EXAMPLE("MultiTCPServer",
+HARNESS_BYTE("MultiTCPServer",
             "echo server on 127.0.0.1:8080 with one thread per client",
             harness::kInteractive) {
   net::MultiTCPServer server{8080};

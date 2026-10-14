@@ -1,6 +1,7 @@
-# A learning path through the lab
+# A learning path through cpp-bytes
 
-The menu is organized by topic; this page suggests an order. Run an example with
+Each runnable example is a learning byte: one focused piece of C++ knowledge. The menu organizes
+these bytes by topic; this page suggests an order. Run a byte with
 
 ```bash
 ./build/bin/cpp_bytes --run <id>
@@ -118,5 +119,5 @@ coroutines, `std::expected` and the rest of the open topics are listed per stand
 Filling one in is the best exercise the lab has to offer.
 
 ---
-When something surprises you, change the example and rebuild - that is what the lab is for.
-Then write your own: see [adding-examples.md](adding-examples.md).
+When something surprises you, change the byte and rebuild - that is what the lab is for.
+Then contribute your own byte: see [Adding a learning byte](adding-examples.md).

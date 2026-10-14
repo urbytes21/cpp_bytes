@@ -6,12 +6,12 @@
 #include "template_method/Beverage.hpp"
 #include "template_method/BeverageFactory.hpp"
 
-#include "harness/Example.h"
+#include "harness/Byte.h"
 #include "harness/Logger.h"
 
 using namespace dp::template_method;
 
-HARNESS_EXAMPLE(
+HARNESS_BYTE(
     "TemplateMethod",
     "algorithm skeleton in a base class, steps and hooks in subclasses") {
   LOG_SECTION("Same algorithm, different steps");
