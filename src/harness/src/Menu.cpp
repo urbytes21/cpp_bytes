@@ -90,7 +90,7 @@ std::optional<std::size_t> parseIndex(const std::string& text) {
 }
 
 std::string countLabel(std::size_t count) {
-  return std::to_string(count) + (count == 1 ? " example" : " examples");
+  return std::to_string(count) + (count == 1 ? " byte" : " bytes"); /// byte a.k.a example
 }
 
 void printNode(const MenuNode& node, bool is_root, std::ostream& out) {

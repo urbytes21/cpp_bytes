@@ -70,12 +70,12 @@ int runOne(const harness::Registry& registry, const std::string& query) {
   if (example == nullptr) {
     const std::vector<const harness::Example*> matches = registry.match(query);
     if (matches.empty()) {
-      std::cerr << "error: no example matches '" << query << "' (see --list)\n";
+      std::cerr << "error: no byte matches '" << query << "' (see --list)\n";
       return 1;
     }
     if (matches.size() > 1) {
       std::cerr << "error: '" << query << "' matches " << matches.size()
-                << " examples, be more specific:\n";
+                << " bytes, be more specific:\n";
       for (const harness::Example* match : matches) {
         std::cerr << "  " << match->id << '\n';
       }
