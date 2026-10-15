@@ -27,12 +27,12 @@
             ]
         },
         {
-            "name": "(gdb) C++ Lab",
+            "name": "(gdb) cpp-bytes",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/debug/bin/cpp_bytes",
             "args": [],
-            "stopAtEntry": true,
+            "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
