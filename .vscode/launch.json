@@ -31,7 +31,7 @@
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/debug/bin/cpp_bytes",
-            "args": [],
+            "args": ["--plain"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
