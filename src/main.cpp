@@ -135,7 +135,7 @@ int main(int argc, char* argv[]) {
 
   printVersion();
   std::cout << "mode     : " << harness::toString(cli.mode) << '\n'
-            << "examples : " << registry.examples().size()
+            << "bytes : " << registry.examples().size()
             << "  (run with --help for command-line usage)\n";
   harness::runMenu(registry, std::cin, std::cout);
   std::cout << "exit\n";

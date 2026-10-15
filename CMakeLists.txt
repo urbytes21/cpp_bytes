@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.16)
 # Project metadata
 project(cpp_bytes # ${PROJECT_NAME}
     VERSION 1.0.0
-    DESCRIPTION "A C/C++ learning lab built with CMake, GoogleTest, gcc/g++, cppcheck and lcov, integrated with Docker and GitHub Actions for CI/CD."
+    DESCRIPTION ""
     LANGUAGES CXX
 )
 
