@@ -4,6 +4,7 @@ add_library(cppbytes_algo
 	${CMAKE_CURRENT_SOURCE_DIR}/linkedlist.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/hash_algorithm.cpp
 	${CMAKE_CURRENT_SOURCE_DIR}/tree.cpp
+	${CMAKE_CURRENT_SOURCE_DIR}/heap.cpp
 )
 
 add_library(cppbytes::algo ALIAS cppbytes_algo)

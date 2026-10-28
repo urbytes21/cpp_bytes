@@ -6,6 +6,8 @@
 #include "harness/Logger.h"
 
 namespace {
+
+/// @brief Node
 struct TreeNode {
   int value;
   TreeNode* left{};
@@ -61,7 +63,7 @@ void inorder_traverse(const TreeNode* root, std::vector<const TreeNode*>& arr) {
   inorder_traverse(root->right, arr);
 }
 
-// Inorder Traverse Using Stack
+/// @brief Inorder Traverse Using Stack
 void inorder_traverse_stack(const TreeNode* root,
                             std::vector<const TreeNode*>& arr) {
   if (root == nullptr) {
@@ -142,13 +144,12 @@ void clean_bst(TreeNode* node) {
   clean_bst(node->right);
   delete node;
 }
-
 }  // namespace
 
 HARNESS_BYTE("Tree", "") {
   LOG_SECTION("DST - Tree");
-
-  /**
+  {
+    /**
 //       1
 //      / \
 //     2   3
@@ -157,55 +158,59 @@ HARNESS_BYTE("Tree", "") {
 //      /
 //     7
  */
-  TreeNode n1(1);
-  TreeNode n2(2);
-  TreeNode n3(3);
-  TreeNode n4(4);
-  TreeNode n5(5);
-  TreeNode n6(6);
-  TreeNode n7(7);
+    TreeNode n1(1);
+    TreeNode n2(2);
+    TreeNode n3(3);
+    TreeNode n4(4);
+    TreeNode n5(5);
+    TreeNode n6(6);
+    TreeNode n7(7);
 
-  n1.left = &n2;
-  n1.right = &n3;
-  n2.left = &n4;
-  n2.right = &n5;
-  n3.right = &n6;
-  n5.left = &n7;
+    n1.left = &n2;
+    n1.right = &n3;
+    n2.left = &n4;
+    n2.right = &n5;
+    n3.right = &n6;
+    n5.left = &n7;
 
-  const TreeNode& root = n1;
-  print_tree(&root);
+    const TreeNode& root = n1;
+    print_tree(&root);
 
-  auto traversal = [](const std::vector<const TreeNode*>& arr,
-                      const std::string& title) {
-    LOG_S(title);
-    std::ostringstream oss;
-    for (const auto* v : arr) {
-      oss << " " << v->value;
-    }
-    LOG(oss.view());
-  };
+    auto traversal = [](const std::vector<const TreeNode*>& arr,
+                        const std::string& title) {
+      LOG_S(title);
+      std::ostringstream oss;
+      for (const auto* v : arr) {
+        oss << " " << v->value;
+      }
+      LOG(oss.view());
+    };
 
-  std::vector<const TreeNode*> arr = level_order_traverse(root);
-  traversal(arr, "Level Order Travese");
-  arr.clear();
+    std::vector<const TreeNode*> arr = level_order_traverse(root);
+    traversal(arr, "Level Order Travese");
+    arr.clear();
 
-  postorder_traverse(&root, arr);
-  traversal(arr, "Post Order Travese");
-  arr.clear();
+    postorder_traverse(&root, arr);
+    traversal(arr, "Post Order Travese");
+    arr.clear();
 
-  pretorder_traverse(&root, arr);
-  traversal(arr, "Pre Order Travese");
-  arr.clear();
+    pretorder_traverse(&root, arr);
+    traversal(arr, "Pre Order Travese");
+    arr.clear();
 
-  inorder_traverse(&root, arr);
-  traversal(arr, "In Order Travese");
-  arr.clear();
+    inorder_traverse(&root, arr);
+    traversal(arr, "In Order Travese");
+    arr.clear();
 
-  inorder_traverse_stack(&root, arr);
-  traversal(arr, "In Order Travese Using Stack");
-  arr.clear();
+    inorder_traverse_stack(&root, arr);
+    traversal(arr, "In Order Travese Using Stack");
+    arr.clear();
+  }
 
-  auto* bst_root = create_bst({4, 2, 6, 1, 3, 5, 7});
-  print_tree(bst_root);
-  clean_bst(bst_root);
+  LOG_SECTION("Binary Search Tree");
+  {
+    auto* bst_root = create_bst({4, 2, 6, 1, 3, 5, 7});
+    print_tree(bst_root);
+    clean_bst(bst_root);
+  }
 }
