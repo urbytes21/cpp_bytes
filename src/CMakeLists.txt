@@ -6,7 +6,7 @@ configure_file(
 )
 
 add_subdirectory(harness)
-# add_subdirectory(core)        # C++ language and standard library
+add_subdirectory(core)
 add_subdirectory(dp)          # design patterns
 # add_subdirectory(socket)      # POSIX TCP sockets
 add_subdirectory(solid)
@@ -21,7 +21,7 @@ add_executable(scratch_debug EXCLUDE_FROM_ALL debug.cpp)
 target_link_libraries(${PROJECT_NAME}
     PRIVATE
         cppbytes::harness
-        # cppbytes::core
+        "$<LINK_LIBRARY:WHOLE_ARCHIVE,cppbytes::core>"
         "$<LINK_LIBRARY:WHOLE_ARCHIVE,cppbytes::dp>"
         "$<LINK_LIBRARY:WHOLE_ARCHIVE,cppbytes::solid>"
         "$<LINK_LIBRARY:WHOLE_ARCHIVE,cppbytes::algo>"
