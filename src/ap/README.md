@@ -20,12 +20,34 @@
     5. The `Model` sends data back to the `ViewModel`.
     6. The `ViewModel` updates the observable data, which automatically updates the `View` through `data binding or observers`.
 
-```bash
-User
- |
- v
-View <-> ViewModel <-> Model    # view automatically update
-       (data binding)
+**Sequence diagram (the `mvvm_ap` example):** Views subscribe to the ViewModel during construction, and the ViewModel subscribes to the Model. The observer callbacks provide the data binding in this example.
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Editor as EditorWidget (View)
+    participant VM as SharedDataVM (ViewModel)
+    participant Model as SharedData (Model)
+    participant Displays as DisplayWidget A and B (Views)
+
+    User->>Editor: Enter text and click Broadcast Update
+    Editor->>VM: submitText(text)
+    alt Text is non-empty
+        VM->>Model: setData(text)
+        Model->>Model: Store text and notifyObservers()
+        Model->>VM: onDataChanged(text)
+        VM->>VM: notifyObservers(text)
+        VM->>Editor: onDataChanged(text)
+        opt Entry text differs
+            Editor->>Editor: entry_.set_text(text)
+        end
+        loop Each display view
+            VM->>Displays: onDataChanged(text)
+            Displays->>Displays: updateLabel(text)
+        end
+    else Text is empty
+        Note over VM: Return without updating the Model
+    end
 ```
 
 ---
@@ -42,16 +64,34 @@ View <-> ViewModel <-> Model    # view automatically update
     2. The `View` sends the user input to the `Controller`.
     3. The `Controller` processes the input, performs business logic, and may update the `Model`.
     4. The `Model` updates its data (e.g., saves to a database or gets data from an API).
-    5. The `Controller` then updates the `View` based on the new `Model` data.
+    5. In this example, the `Model` notifies its registered `Views` directly through observer callbacks, and each `View` updates its widgets.
 
-```bash
-User
- |
- v
-View -> Controller -> Model
-            |
-            v
-           View # view update manually
+**Sequence diagram (the `mvc_ap` example):** The container registers the editor and both display views as Model observers during construction.
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Editor as EditorWidget (View)
+    participant Controller
+    participant Model as SharedData (Model)
+    participant Displays as DisplayWidget A and B (Views)
+
+    User->>Editor: Enter text and click Broadcast Update
+    Editor->>Controller: updateRequest(text)
+    alt Text is non-empty
+        Controller->>Model: setData(text)
+        Model->>Model: Store text and notifyObservers()
+        Model->>Editor: onDataChanged(text)
+        opt Entry text differs
+            Editor->>Editor: entry_.set_text(text)
+        end
+        loop Each display view
+            Model->>Displays: onDataChanged(text)
+            Displays->>Displays: updateLabel(text)
+        end
+    else Text is empty
+        Note over Controller: Return without updating the Model
+    end
 ```
 
 ---
