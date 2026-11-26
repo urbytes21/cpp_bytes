@@ -15,7 +15,7 @@
 #include "harness/Byte.h"
 #include "harness/Logger.h"
 
-HARNESS_BYTE("Array", "std::array: initialize, access, update, traverse") {
+HARNESS_BYTE("Array", "std::array") {
 
   auto traversal = [](const auto& array) {
     for (const auto& value : array) {
