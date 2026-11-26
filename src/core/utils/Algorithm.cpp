@@ -1,9 +1,6 @@
 // -----------------------------------------------------------------------------
 // Standard algorithms (<algorithm>, <numeric>) and C++20 ranges
 //
-// Prefer a named algorithm over a raw loop: the name states the intent, the
-// implementation is tested, and it is often faster.
-//
 //   searching   find, find_if, any_of, all_of, none_of, count_if
 //   ordering    sort, stable_sort, partition, binary_search, lower_bound
 //   modifying   transform, remove_if + erase (or std::erase_if), unique, fill
@@ -89,7 +86,7 @@ void ordering() {
                                    << "(evens first, order not kept)");
 }
 
-void modifyingAndNumeric() {
+void modifying_numeric() {
   LOG_SECTION("Transforming and numeric algorithms");
   std::vector<int> values(5);
   std::iota(values.begin(), values.end(), 1);  // 1 2 3 4 5
@@ -136,12 +133,50 @@ void ranges() {
   LOG_S("reverse | take(3)     -> " << first_three);
 }
 
+void sort() {
+  // sort
+  std::vector<int> arr{1, 2, 3, 4, 5, 6, 7, 8};
+  std::sort(arr.begin(), arr.end(), std::greater<>());
+  std::sort(arr.begin(), arr.end(), std::less<>());
+
+  // binary search
+  auto found = std::binary_search(arr.begin(), arr.end(), 8);
+  (void)found;
+
+  // find
+  auto it = std::find(arr.begin(), arr.end(), 8);
+  if (it != arr.end()) {
+    (void)*it;
+  }
+
+  // find if
+  it = std::find_if(arr.begin(), arr.end(), [](int a) { return a > 2; });
+
+  // count the occurence of 2
+  auto cnt = std::count(arr.begin(), arr.end(), 2);
+  (void)cnt;
+
+  // reverse
+  std::reverse(arr.begin(), arr.end());
+
+  // accumulate
+  int s = std::accumulate(arr.begin(), arr.end(), 0);
+  (void)s;
+
+  // remove duplicate
+  it = std::unique(arr.begin(), arr.end());
+  arr.resize(std::distance(arr.begin(), it));
+
+  // replace
+  std::replace(arr.begin(), arr.end(), 1, 2);
+}
+
 }  // namespace
 
-HARNESS_BYTE("Algorithm",
-            "find/count/sort/transform/accumulate and C++20 ranges pipelines") {
+HARNESS_BYTE("STL Algorithm", "") {
+  sort();
   searching();
   ordering();
-  modifyingAndNumeric();
+  modifying_numeric();
   ranges();
 }
