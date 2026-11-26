@@ -1,0 +1,26 @@
+{
+  "schema": "digital-image-lab-v1",
+  "frame_index": 0,
+  "simulated_timestamp_us": 0,
+  "width": 192,
+  "height": 128,
+  "pixel_format": "nv12",
+  "raw_row_order": "top-to-bottom",
+  "matrix": "bt709",
+  "range": "limited",
+  "chroma_filter": "box-average-quantized-samples",
+  "chroma_reconstruction": "nearest-within-block",
+  "plane_alignment_policy": "each-row-independently",
+  "padding_byte": 205,
+  "active_bytes": 36864,
+  "stored_bytes": 36864,
+  "planes": [
+    {"name": "Y", "offset": 0, "row_bytes": 192, "stride": 192, "rows": 128},
+    {"name": "UV", "offset": 24576, "row_bytes": 192, "stride": 192, "rows": 64}
+  ],
+  "input": {"pixel_format": "rggb8", "row_bytes": 192, "stride": 192, "stored_bytes": 24576, "sample_bit_depth": 8, "dumped": true},
+  "processing": {"gain": 1.000000, "brightness": 0.000000, "grayscale": false, "flip_x": false},
+  "cpu_pipeline_ms": 3.124953,
+  "roundtrip_rgb_mae": 0.681207,
+  "roundtrip_max_channel_error": 52
+}
