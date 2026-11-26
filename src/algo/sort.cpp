@@ -8,6 +8,7 @@
 #include "harness/Logger.h"
 
 namespace {
+
 /// @brief Selection sort
 /// Time: O(n^2), non-adaptive sorting
 /// Space: O(1), in-place sorting
@@ -23,7 +24,7 @@ void selection_sort(std::vector<int>& arr) {
     }
 
     // swap with the first element of the unsorted arr
-    std::swap(arr[i], arr[k]);  //
+    std::swap(arr[i], arr[k]);
   }
 }
 
@@ -88,9 +89,8 @@ int partition(std::vector<int>& nums, int left, int right) {
     std::swap(nums[l], nums[r]);
   }
 
-  std::swap(
-      nums[l],
-      nums[pivot]);  // place the pivot at the boundary between the two subarrays
+  // place the pivot at the boundary between the two subarrays
+  std::swap(nums[l], nums[pivot]);
 
   return l;  // return the idx of the pivot
 }
@@ -107,7 +107,6 @@ void quick_sort(std::vector<int>& arr, int left, int right) {
   int pivot = partition(arr, left, right);
 
   // recursive call
-  // @TODO: Recursive Depth Optimization for fully sorted arr
   quick_sort(arr, left, pivot - 1);
   quick_sort(arr, pivot + 1, right);
 }
