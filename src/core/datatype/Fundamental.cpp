@@ -3,11 +3,10 @@
 //
 //   bool, char types, integers, floating point, void, std::nullptr_t
 //
-//   - The standard only guarantees MINIMUM sizes (e.g. int >= 16 bits, long
-//     >= 32 bits). Use <cstdint> (std::int32_t, std::uint8_t, ...) when the
-//     exact width matters.
-//   - std::numeric_limits<T> describes the range of a type.
-//   - Floating-point numbers are approximations: 0.1 + 0.2 != 0.3.
+//   - The standard only guarantees MINIMUM sizes (e.g. int >= 16 bits, long >= 32 bits)
+//   - Use <cstdint> (std::int32_t, std::uint8_t, ...) when the exact width matters
+//   - std::numeric_limits<T> describes the range of a type
+//   - Floating-point numbers are approximations: 0.1 + 0.2 != 0.3
 //
 // Reference: https://en.cppreference.com/w/cpp/language/types
 // -----------------------------------------------------------------------------
@@ -18,17 +17,68 @@
 #include <iomanip>
 #include <limits>
 
+#include <climits>  // max/min macro
+
 #include "harness/Byte.h"
 #include "harness/Logger.h"
 
 namespace {
-
 void booleans() {
   LOG_SECTION("bool");
   const bool is_ready = true;
-  LOG_S("is_ready = " << is_ready << " (printed as an int), with boolalpha: "
-                      << std::boolalpha << is_ready);
+
+  LOG_S("is_ready = " << is_ready << ", with boolalpha: " << std::boolalpha
+                      << is_ready);
+
   LOG_S("sizeof(bool) = " << sizeof(bool));
+}
+
+/// @brief size/ max/ min
+template <typename T>
+void des_integer(const char* name) {
+  LOG_S(std::left << std::setw(14) << name << "sizeof = " << sizeof(T)
+                  << "  range [" << +std::numeric_limits<T>::min() << ", "
+                  << +std::numeric_limits<T>::max() << "]");
+}
+
+void integers() {
+  LOG_SECTION("Integer types");
+
+  des_integer<short>("short");
+  des_integer<int>("int");
+  des_integer<unsigned int>("unsigned int");
+  des_integer<long>("long");
+  des_integer<long long>("long long");
+
+  LOG("Fixed-width types from <cstdint>:");
+  des_integer<std::int8_t>("std::int8_t");  // unary + prints numbers, not chars
+  des_integer<std::uint16_t>("std::uint16_t");
+  des_integer<std::int32_t>("std::int32_t");
+  des_integer<std::uint64_t>("std::uint64_t");
+  LOG_S("std::size_t   sizeof = " << sizeof(std::size_t)
+                                  << "  (type of sizeof and indices)");
+
+  const long long big = 9'876'543'210LL;  // suffixes: U, L, LL, UL, ULL
+  LOG_S("9'876'543'210LL = " << big);     // digit separator -> readable
+
+  LOG_S("INT_MIN/INT_MAX = " << INT_MIN << "/" << INT_MAX);
+  LOG_S("LONG LONG_MIN/LONG LONG_MAX = " << LLONG_MIN << "/" << LLONG_MAX);
+}
+
+void void_and_nullptr() {
+  LOG_SECTION("void and std::nullptr_t");
+
+  LOG("void: \"no value\" - used as a return type and for void* pointers");
+  const std::nullptr_t null = nullptr;
+
+  const int* pointer = null;
+  LOG_S("nullptr converts to any pointer type: pointer == nullptr is "
+        << std::boolalpha << (pointer == nullptr));
+
+  // {
+  //   int a1 = NULL;     // compiled
+  //   int a2 = nullptr;  // error
+  // }
 }
 
 void characters() {
@@ -55,34 +105,6 @@ void characters() {
                        << std::dec << ", sizeof = " << sizeof(char32_t));
 }
 
-template <typename T>
-void describeInteger(const char* name) {
-  LOG_S(std::left << std::setw(14) << name << "sizeof = " << sizeof(T)
-                  << "  range [" << +std::numeric_limits<T>::min() << ", "
-                  << +std::numeric_limits<T>::max() << "]");
-}
-
-void integers() {
-  LOG_SECTION("Integer types");
-  describeInteger<short>("short");
-  describeInteger<int>("int");
-  describeInteger<unsigned int>("unsigned int");
-  describeInteger<long>("long");
-  describeInteger<long long>("long long");
-
-  LOG("Fixed-width types from <cstdint>:");
-  describeInteger<std::int8_t>(
-      "std::int8_t");  // unary + prints numbers, not chars
-  describeInteger<std::uint16_t>("std::uint16_t");
-  describeInteger<std::int32_t>("std::int32_t");
-  describeInteger<std::uint64_t>("std::uint64_t");
-  LOG_S("std::size_t   sizeof = " << sizeof(std::size_t)
-                                  << "  (type of sizeof and indices)");
-
-  const long long big = 9'876'543'210LL;  // suffixes: U, L, LL, UL, ULL
-  LOG_S("9'876'543'210LL = " << big);
-}
-
 void floatingPoint() {
   LOG_SECTION("Floating-point types");
   const float f = 3.14F;
@@ -101,15 +123,6 @@ void floatingPoint() {
         << std::boolalpha << (std::abs(sum - 0.3) < 1e-9));
 }
 
-void voidAndNullptr() {
-  LOG_SECTION("void and std::nullptr_t");
-  LOG("void: \"no value\" - used as a return type and for void* pointers");
-  const std::nullptr_t null = nullptr;
-  const int* pointer = null;
-  LOG_S("nullptr converts to any pointer type: pointer == nullptr is "
-        << std::boolalpha << (pointer == nullptr));
-}
-
 }  // namespace
 
 HARNESS_BYTE(
@@ -119,5 +132,5 @@ HARNESS_BYTE(
   characters();
   integers();
   floatingPoint();
-  voidAndNullptr();
+  void_and_nullptr();
 }

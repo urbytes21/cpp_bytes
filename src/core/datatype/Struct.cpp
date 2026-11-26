@@ -2,11 +2,14 @@
 // Structs
 //
 //   - A struct groups related data. In C++ it can also have member functions;
-//     the only difference to `class` is that members are public by default.
-//   - Default member initializers give every field a sane starting value.
+//     the only difference to `class` is that members are public by default
+//
+//   - Default member initializers give every field a sane starting value
+//
 //   - Padding: the compiler inserts unused bytes so each member sits at an
 //     address matching its alignment. Ordering members from largest to
-//     smallest often reduces the size.
+//     smallest often reduces the size
+//
 //   - C++20: designated initializers and `= default` comparison operators.
 //
 // Reference: https://en.cppreference.com/w/cpp/language/class
@@ -75,14 +78,16 @@ void usage() {
   LOG_S("  made == made copy: " << std::boolalpha << (made == Sensor{made}));
 }
 
-struct Unordered {  // members in "random" order
+/// @brief members in "random" order
+struct Unordered {
   char a;
   std::int32_t b;
   char c;
   std::int64_t d;
 };
 
-struct Ordered {  // same members, largest first
+/// @brief largest first
+struct Ordered {
   std::int64_t d;
   std::int32_t b;
   char a;
@@ -91,23 +96,26 @@ struct Ordered {  // same members, largest first
 
 void padding() {
   LOG_SECTION("Padding and alignment");
+
   LOG_S("Unordered {char, int32, char, int64}: sizeof = " << sizeof(Unordered));
   LOG_S("  offsets: a " << offsetof(Unordered, a) << ", b "
                         << offsetof(Unordered, b) << ", c "
                         << offsetof(Unordered, c) << ", d "
                         << offsetof(Unordered, d));
+
   LOG_S("Ordered   {int64, int32, char, char}: sizeof = " << sizeof(Ordered));
   LOG_S("  offsets: d " << offsetof(Ordered, d) << ", b "
                         << offsetof(Ordered, b) << ", a "
                         << offsetof(Ordered, a) << ", c "
                         << offsetof(Ordered, c));
+
   LOG_S("alignof(std::int64_t) = " << alignof(std::int64_t));
 }
 
 }  // namespace
 
 HARNESS_BYTE("Struct",
-            "structs: initialization, passing, structured bindings, padding") {
+             "structs: initialization, passing, structured bindings, padding") {
   usage();
   padding();
 }
