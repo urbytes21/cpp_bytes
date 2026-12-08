@@ -39,7 +39,6 @@ cppcheck \
     --quiet \
     --error-exitcode=1 \
     -I src/harness/include \
-    --suppressions-list=.cppcheck-suppressions \
     ./src \
     -isrc/embedded/
 
