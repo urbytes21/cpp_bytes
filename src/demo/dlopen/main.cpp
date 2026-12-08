@@ -1,10 +1,3 @@
-// Host program of the dlopen demo (see README.md in this folder).
-//
-//   1. dlopen()  loads libsample_app.so at run time
-//   2. dlsym()   looks up the symbol "main" inside it
-//   3. a background thread initializes the shared bridge and marks it ready
-//   4. the plugin's main() runs and talks to the host through libbridge.so
-
 #include <dlfcn.h>
 
 #include <chrono>
@@ -14,8 +7,8 @@
 
 #include "bridge.h"
 
-// CMake passes the absolute path of the plugin; the fallback expects it in the
-// current working directory.
+// CMake passes the absolute path of the plugin
+// the fallback expects it in the current working directory
 #ifndef SAMPLE_APP_PATH
 #define SAMPLE_APP_PATH "./libsample_app.so"
 #endif
@@ -24,7 +17,7 @@ namespace {
 
 using AppMain = int (*)(int, char**);
 
-/// Closes a dlopen() handle automatically (RAII for a C resource).
+/// Closes a dlopen() handle automatically (RAII for a C resource)
 struct LibraryCloser {
   void operator()(void* handle) const {
     if (handle != nullptr) {
@@ -77,5 +70,6 @@ int main(int argc, char* argv[]) {
 
   init_thread.join();
   std::cout << "[host] done\n";
+
   return rc;
-}  // `library` is closed here, after the plugin has finished
+}

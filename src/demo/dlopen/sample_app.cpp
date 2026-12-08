@@ -1,8 +1,4 @@
-// The "plugin": a shared library that contains its own main().
-//
-// It is never started as a process. The host loads it with dlopen() and calls
-// main() through a function pointer. The C++ compiler never mangles the name
-// `main`, so dlsym(handle, "main") can find it.
+// The "plugin": a shared library that contains its own main()
 
 #include <cstdint>
 #include <iostream>
