@@ -38,9 +38,7 @@ cppcheck \
     --inline-suppr \
     --quiet \
     --error-exitcode=1 \
-    -I src/harness/include \
-    ./src \
-    -isrc/embedded/
+    --project="${BUILD_DIR}/compile_commands.json"
 
 echo "[OK] Static analysis passed"
 
