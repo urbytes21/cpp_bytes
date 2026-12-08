@@ -261,7 +261,7 @@ void bucket_sort(std::vector<float>& nums) {
 
   // merge
   size_t idx = 0;
-  for (auto& bucket : buckets) {
+  for (const auto& bucket : buckets) {
     for (float n : bucket) {
       nums[idx++] = n;
     }
@@ -321,36 +321,28 @@ HARNESS_BYTE("Sort", "") {
   LOG_SECTION("Quick Sort");
   {
     auto arr = input;
-    if (!arr.empty()) {
-      quick_sort(arr, 0, static_cast<int>(arr.size()) - 1);
-    }
+    quick_sort(arr, 0, static_cast<int>(arr.size()) - 1);
     print(arr);
   }
 
   LOG_SECTION("Merge Sort");
   {
     auto arr = input;
-    if (!arr.empty()) {
-      merge_sort(arr, 0, static_cast<int>(arr.size()) - 1);
-    }
+    merge_sort(arr, 0, static_cast<int>(arr.size()) - 1);
     print(arr);
   }
 
   LOG_SECTION("Quick Sort");
   {
     auto arr = input;
-    if (!arr.empty()) {
-      heap_sort(arr);
-    }
+    heap_sort(arr);
     print(arr);
   }
 
   LOG_SECTION("Counting Sort");
   {
     auto arr = input;
-    if (!arr.empty()) {
-      counting_sort(arr);
-    }
+    counting_sort(arr);
     print(arr);
   }
 

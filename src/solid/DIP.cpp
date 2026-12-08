@@ -6,7 +6,10 @@ namespace p {
 
 class Bulb {
  public:
+  // cppcheck-suppress functionStatic
   void turn_on() {}
+
+  // cppcheck-suppress functionStatic
   void turn_off() {}
 };
 

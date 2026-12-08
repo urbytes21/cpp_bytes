@@ -7,7 +7,10 @@ namespace p {
 /// @brief This class has at least 3 reasons to change
 class SensorManager {
  public:
+  // cppcheck-suppress functionStatic
   int read_adc();
+
+  // cppcheck-suppress functionStatic
   void log_csv(float value);
 
   void step();  // workflow
@@ -34,6 +37,7 @@ namespace s {
 /// @brief Changes only if the ADC chip or bus protocol changes
 class ADC {
  public:
+  // cppcheck-suppress functionStatic
   int read() {
     LOG("message");
     return 0;
@@ -43,6 +47,7 @@ class ADC {
 /// @brief Changes only if the log format or destination changes
 class Logger {
  public:
+  // cppcheck-suppress functionStatic
   void log(float value) {
     (void)value;
     LOG("message");

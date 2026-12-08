@@ -31,7 +31,8 @@ std::string cppStandard() {
 }
 
 void printVersion() {
-  std::cout << harness::version::kName << " v" << harness::version::kVersion << '\n'
+  std::cout << harness::version::kName << " v" << harness::version::kVersion
+            << '\n'
             << harness::version::kDescription << '\n'
             << "standard : " << cppStandard() << '\n'
             << "compiler : " << harness::version::kCompiler << '\n'
@@ -42,11 +43,12 @@ void printVersion() {
 void listExamples(const harness::Registry& registry, std::string_view filter) {
   const std::vector<const harness::Example*> matches = registry.match(filter);
 
-  const auto longest =
-      std::max_element(matches.begin(), matches.end(),
-                       [](const harness::Example* a, const harness::Example* b) {
-                         return a->id.size() < b->id.size();
-                       });
+  const auto longest = std::max_element(
+      matches.begin(), matches.end(),
+      [](const harness::Example* a, const harness::Example* b) {
+        return a->id.size() < b->id.size();
+      });
+
   const std::size_t width =
       longest == matches.end() ? 0U : (*longest)->id.size();
 
@@ -54,6 +56,7 @@ void listExamples(const harness::Registry& registry, std::string_view filter) {
     std::cout << std::left << std::setw(static_cast<int>(width)) << example->id
               << "  " << example->description << example->labels() << '\n';
   }
+
   std::cout << std::right << matches.size() << " example(s)\n";
 }
 
@@ -71,18 +74,23 @@ int runOne(const harness::Registry& registry, const std::string& query) {
     const std::vector<const harness::Example*> matches = registry.match(query);
     if (matches.empty()) {
       std::cerr << "error: no byte matches '" << query << "' (see --list)\n";
+
       return 1;
     }
+
     if (matches.size() > 1) {
       std::cerr << "error: '" << query << "' matches " << matches.size()
                 << " bytes, be more specific:\n";
       for (const harness::Example* match : matches) {
         std::cerr << "  " << match->id << '\n';
       }
+
       return 1;
     }
+
     example = matches.front();
   }
+
   return harness::runExample(*example, std::cout) ? 0 : 1;
 }
 
@@ -95,10 +103,11 @@ int main(int argc, char* argv[]) {
   const harness::ParseResult parsed = harness::parseCommandLine(args);
   if (!parsed.value) {
     std::cerr << "error: " << parsed.error << "\n\n" << harness::usage(program);
+
     return 2;
   }
-  const harness::CommandLine& cli = *parsed.value;
 
+  const harness::CommandLine& cli = *parsed.value;
   if (cli.plain) {
     harness::Logger::instance().setShowLocation(false);
     harness::Logger::instance().setUseColor(false);
@@ -109,6 +118,7 @@ int main(int argc, char* argv[]) {
     for (const std::string& error : registry.errors()) {
       std::cerr << "registry error: " << error << '\n';
     }
+
     return 1;
   }
 
@@ -134,10 +144,13 @@ int main(int argc, char* argv[]) {
   }
 
   printVersion();
+
   std::cout << "mode     : " << harness::toString(cli.mode) << '\n'
             << "bytes : " << registry.examples().size()
             << "  (run with --help for command-line usage)\n";
+
   harness::runMenu(registry, std::cin, std::cout);
+
   std::cout << "exit\n";
   return 0;
 }

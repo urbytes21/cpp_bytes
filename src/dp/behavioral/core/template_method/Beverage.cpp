@@ -14,11 +14,11 @@ void Beverage::prepare() const {
   LOG("    ready!");
 }
 
-void Beverage::boilWater() const {
+void Beverage::boilWater() {
   LOG("    boil water");
 }
 
-void Beverage::pourInCup() const {
+void Beverage::pourInCup() {
   LOG("    pour into cup");
 }
 

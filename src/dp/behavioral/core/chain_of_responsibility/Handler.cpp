@@ -5,7 +5,7 @@
 namespace dp::chain_of_responsibility {
 
 Handler& Handler::set_next(Handler& next) {
-  next_ = next;
+  next_ = std::ref(next);
   return next_.value();
 }
 

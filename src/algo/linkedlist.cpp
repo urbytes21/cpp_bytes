@@ -21,6 +21,7 @@ void raw_linkedlist() {
   // Create references
   head.next = &n1;
   n1.next = &n2;
+  (void) n1.next;
   n2.next = &n3;
   n3.next = nullptr;
 

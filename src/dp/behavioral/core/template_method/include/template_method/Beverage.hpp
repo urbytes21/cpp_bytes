@@ -12,8 +12,8 @@ class Beverage {
 
  private:
   // Fixed steps
-  void boilWater() const;
-  void pourInCup() const;
+  static void boilWater();
+  static void pourInCup();
 
   // Abstract steps: subclasses must provide them
   virtual void brew() const = 0;

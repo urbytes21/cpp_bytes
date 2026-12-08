@@ -19,11 +19,11 @@
 #include "harness/Logger.h"
 
 HARNESS_BYTE("PriorityQueue",
-            "std::priority_queue: push, top, pop, max-heap, min-heap") {
+             "std::priority_queue: push, top, pop, max-heap, min-heap") {
 
   std::priority_queue<int> max_heap;
 
-  auto traversal = [](auto& heap) {
+  auto traversal = [](const auto& heap) {
     LOG_SECTION("Traverse a copy by popping");
     auto copy = heap;
     while (!copy.empty()) {

@@ -1,4 +1,6 @@
 #include "composite/Folder.hpp"
+#include <memory>
+#include <numeric>
 
 #include "harness/Logger.h"
 
@@ -11,12 +13,10 @@ bool Folder::remove(const std::string& child_name) {
 }
 
 std::size_t Folder::size_bytes() const {
-  std::size_t total = 0;
-  for (const auto& child : children_) {
-    total += child->size_bytes();  // leaf or folder - no need to know
-  }
-
-  return total;
+  return std::accumulate(children_.begin(), children_.end(), 0,
+                         [](size_t total, const std::unique_ptr<Node>& child) {
+                           return total + child->size_bytes();
+                         });
 }
 
 void Folder::print(int depth) const {
