@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build pipeline: configure + build, static analysis, tests, then start the menu.
+# Build pipeline: configure + build, static analysis, tests, then start the menu
 #
 #   ./scripts/run.sh             full pipeline
 #   ./scripts/run.sh --no-tests  skip ctest
@@ -51,7 +51,7 @@ if [[ "$RUN_TESTS" == 1 ]]; then
     ctest --test-dir "$BUILD_DIR" --output-on-failure -j "$(nproc)"
 fi
 
-# Optional local step: private/ is not part of the repository.
+# Optional local step: private/ is not part of the repository
 if [[ -f ./private/genid.py ]] && command -v python3 &> /dev/null; then
     echo ""
     echo "===========>> Generating commit id..."

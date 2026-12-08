@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Creates a new example from a template.
+# Creates a new example from a template
 #
 #   scripts/new_example.sh [--draft] <folder below src> <Name> ["description"]
 #   scripts/new_example.sh core/utils Span "std::span: a view over contiguous memory"
 #   scripts/new_example.sh --draft core/utils Mdspan "std::mdspan: multidimensional views"
 #
 # --draft scaffolds a topic to write later: it registers with harness::kDraft, so
-# the menu marks it [draft] and running it prints its own outline.
+# the menu marks it [draft] and running it prints its own outline
 #
 # Creates src/<folder>/<Name>.cpp. Add the file to your module's CMakeLists.txt
-# yourself, then build and run it as <folder>/<Name>.
+# yourself, then build and run it as <folder>/<Name>
 set -euo pipefail
 
 usage() {
@@ -49,7 +49,6 @@ if [[ -e "$file" ]]; then
 fi
 mkdir -p "$(dirname "$file")"
 
-# Escape backslashes and quotes so the description is a valid string literal.
 description="${description//\\/\\\\}"
 description="${description//\"/\\\"}"
 
